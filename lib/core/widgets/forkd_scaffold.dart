@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/extensions/theme_context.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ForkdScaffold extends StatelessWidget {
   const ForkdScaffold({

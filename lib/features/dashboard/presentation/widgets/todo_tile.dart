@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/features/dashboard/domain/entities/todo_entity.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/merge_request_presenter.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/todo_presenter.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A single row of the To-Do feed: avatar, actor line, title, reference and a
 /// mark-done button.

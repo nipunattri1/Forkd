@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/extensions/theme_context.dart';
 import 'package:forkd/core/utils/constants.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
+
 part 'forkd_sliver_list.freezed.dart';
 
 class ForkdList extends StatelessWidget {

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/core/widgets/forkd_scaffold.dart';
@@ -10,6 +9,7 @@ import 'package:forkd/features/dashboard/presentation/widgets/dashboard_chrome.d
 import 'package:forkd/features/dashboard/presentation/widgets/dashboard_states.dart';
 import 'package:forkd/features/dashboard/presentation/widgets/project_tile.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The Projects tab: Starred / Yours / Explore lists with a client-side name
 /// filter, backed by `GET /projects`.

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/features/dashboard/domain/value_objects/merge_request_filter.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens the filter sheet; picking an option dispatches
 /// [MergeRequestsEvent.filterChanged] and closes the sheet.

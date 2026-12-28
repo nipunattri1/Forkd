@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/common/strings.dart';
 import 'package:forkd/core/extensions/theme_context.dart';
@@ -9,6 +8,7 @@ import 'package:forkd/core/widgets/forkd_text_field.dart';
 import 'package:forkd/dependency_injection.dart';
 import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AddAccountScreen extends StatefulWidget {
   const AddAccountScreen({super.key});

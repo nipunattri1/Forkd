@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/features/dashboard/domain/entities/project_entity.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/merge_request_presenter.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/project_presenter.dart';
 import 'package:forkd/features/dashboard/presentation/widgets/merge_request_tile.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A row of the Projects list: avatar, namespace/name, description and stats.
 class ProjectTile extends StatelessWidget {

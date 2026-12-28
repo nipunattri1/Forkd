@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Centered content that still supports pull-to-refresh.
 class DashboardPlaceholder extends StatelessWidget {

@@ -3,15 +3,15 @@
   "packages": [
     {
       "name": "_fe_analyzer_shared",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/_fe_analyzer_shared-109.0.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/_fe_analyzer_shared-112.0.0",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "analyzer",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/analyzer-14.5.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/analyzer-14.8.0",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "analyzer_buffer",
@@ -21,27 +21,27 @@
     },
     {
       "name": "app_links",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links-7.1.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links-7.2.2",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
     {
       "name": "app_links_linux",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links_linux-1.0.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links_linux-1.0.5",
       "packageUri": "lib/",
-      "languageVersion": "3.2"
+      "languageVersion": "3.12"
     },
     {
       "name": "app_links_platform_interface",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links_platform_interface-2.0.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links_platform_interface-2.0.4",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
     {
       "name": "app_links_web",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links_web-1.0.4",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/app_links_web-1.0.5",
       "packageUri": "lib/",
-      "languageVersion": "3.2"
+      "languageVersion": "3.12"
     },
     {
       "name": "args",
@@ -57,7 +57,7 @@
     },
     {
       "name": "bloc",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/bloc-9.2.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/bloc-9.2.2",
       "packageUri": "lib/",
       "languageVersion": "2.14"
     },
@@ -69,39 +69,39 @@
     },
     {
       "name": "build",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build-4.0.11",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build-5.0.0",
       "packageUri": "lib/",
       "languageVersion": "3.11"
     },
     {
       "name": "build_config",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build_config-1.3.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build_config-1.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
     {
       "name": "build_daemon",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build_daemon-4.1.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build_daemon-4.1.7",
       "packageUri": "lib/",
-      "languageVersion": "3.7"
+      "languageVersion": "3.11"
     },
     {
       "name": "build_runner",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build_runner-2.16.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/build_runner-2.17.2",
       "packageUri": "lib/",
       "languageVersion": "3.11"
     },
     {
       "name": "built_collection",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/built_collection-5.1.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/built_collection-6.0.0",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.11"
     },
     {
       "name": "built_value",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/built_value-8.12.6",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/built_value-8.13.1",
       "packageUri": "lib/",
-      "languageVersion": "3.0"
+      "languageVersion": "3.5"
     },
     {
       "name": "characters",
@@ -116,14 +116,20 @@
       "languageVersion": "3.8"
     },
     {
+      "name": "cli_util",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/cli_util-0.6.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
       "name": "clock",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/clock-1.1.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/clock-1.1.3",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
     {
       "name": "code_assets",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/code_assets-1.2.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/code_assets-2.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -141,9 +147,15 @@
     },
     {
       "name": "crypto",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/crypto-3.0.7",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/crypto-3.0.8",
       "packageUri": "lib/",
       "languageVersion": "3.4"
+    },
+    {
+      "name": "cupertino_ui",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/cupertino_ui-1.1.8",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
     },
     {
       "name": "dart_style",
@@ -153,21 +165,21 @@
     },
     {
       "name": "dio",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/dio-5.9.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/dio-5.12.0",
       "packageUri": "lib/",
       "languageVersion": "2.18"
     },
     {
       "name": "dio_web_adapter",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/dio_web_adapter-2.1.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/dio_web_adapter-2.2.3",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
     {
       "name": "equatable",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/equatable-2.0.8",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/equatable-3.0.0",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.0"
     },
     {
       "name": "fake_async",
@@ -201,13 +213,13 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///home/bubble/fvm/versions/stable/packages/flutter",
+      "rootUri": "file:///home/bubble/fvm/versions/3.50.4/packages/flutter",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "flutter_bloc",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_bloc-9.1.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_bloc-9.1.2",
       "packageUri": "lib/",
       "languageVersion": "2.14"
     },
@@ -218,28 +230,34 @@
       "languageVersion": "3.8"
     },
     {
-      "name": "flutter_secure_storage",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage-10.3.1",
+      "name": "flutter_localizations",
+      "rootUri": "file:///home/bubble/fvm/versions/3.50.4/packages/flutter_localizations",
       "packageUri": "lib/",
-      "languageVersion": "3.3"
+      "languageVersion": "3.13"
+    },
+    {
+      "name": "flutter_secure_storage",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage-11.2.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
     },
     {
       "name": "flutter_secure_storage_darwin",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage_darwin-0.3.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage_darwin-0.4.3",
       "packageUri": "lib/",
-      "languageVersion": "3.3"
+      "languageVersion": "3.5"
     },
     {
       "name": "flutter_secure_storage_linux",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage_linux-3.0.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage_linux-3.0.3",
       "packageUri": "lib/",
-      "languageVersion": "3.3"
+      "languageVersion": "3.5"
     },
     {
       "name": "flutter_secure_storage_platform_interface",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage_platform_interface-2.0.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/flutter_secure_storage_platform_interface-2.1.1",
       "packageUri": "lib/",
-      "languageVersion": "3.3"
+      "languageVersion": "3.5"
     },
     {
       "name": "flutter_secure_storage_web",
@@ -255,15 +273,15 @@
     },
     {
       "name": "flutter_test",
-      "rootUri": "file:///home/bubble/fvm/versions/stable/packages/flutter_test",
+      "rootUri": "file:///home/bubble/fvm/versions/3.50.4/packages/flutter_test",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "flutter_web_plugins",
-      "rootUri": "file:///home/bubble/fvm/versions/stable/packages/flutter_web_plugins",
+      "rootUri": "file:///home/bubble/fvm/versions/3.50.4/packages/flutter_web_plugins",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "fpdart",
@@ -273,7 +291,7 @@
     },
     {
       "name": "freezed",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/freezed-4.0.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/freezed-4.0.3",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -285,27 +303,27 @@
     },
     {
       "name": "get_it",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/get_it-9.2.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/get_it-9.3.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
     {
       "name": "glob",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/glob-2.1.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/glob-2.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
     {
       "name": "go_router",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/go_router-17.3.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/go_router-18.2.1",
       "packageUri": "lib/",
-      "languageVersion": "3.10"
+      "languageVersion": "3.12"
     },
     {
       "name": "google_fonts",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/google_fonts-8.1.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/google_fonts-9.0.0",
       "packageUri": "lib/",
-      "languageVersion": "3.9"
+      "languageVersion": "3.13"
     },
     {
       "name": "graphs",
@@ -314,52 +332,58 @@
       "languageVersion": "3.4"
     },
     {
-      "name": "gtk",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/gtk-2.2.0",
-      "packageUri": "lib/",
-      "languageVersion": "3.0"
-    },
-    {
       "name": "hooks",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/hooks-2.0.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/hooks-2.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "http",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/http-1.6.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/http-1.7.0",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.5"
     },
     {
       "name": "http_multi_server",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/http_multi_server-3.2.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/http_multi_server-3.2.3",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
     {
       "name": "http_parser",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/http_parser-4.1.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/http_parser-4.1.3",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
     {
+      "name": "intl",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/intl-0.20.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.9"
+    },
+    {
       "name": "io",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/io-1.0.5",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/io-1.1.0",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
     {
       "name": "jni",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/jni-1.0.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/jni-1.3.0",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
     {
       "name": "jni_flutter",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/jni_flutter-1.0.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/jni_flutter-1.1.1",
       "packageUri": "lib/",
       "languageVersion": "3.3"
+    },
+    {
+      "name": "jni_util",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/jni_util-1.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
     },
     {
       "name": "json_annotation",
@@ -369,9 +393,9 @@
     },
     {
       "name": "json_serializable",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/json_serializable-6.14.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/json_serializable-6.15.2",
       "packageUri": "lib/",
-      "languageVersion": "3.9"
+      "languageVersion": "3.12"
     },
     {
       "name": "leak_tracker",
@@ -398,8 +422,14 @@
       "languageVersion": "3.8"
     },
     {
+      "name": "listen",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/listen-1.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
+    },
+    {
       "name": "logger",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/logger-2.7.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/logger-2.8.0",
       "packageUri": "lib/",
       "languageVersion": "2.17"
     },
@@ -423,9 +453,15 @@
     },
     {
       "name": "material_symbols_icons",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/material_symbols_icons-4.2928.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/material_symbols_icons-4.2960.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
+    },
+    {
+      "name": "material_ui",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/material_ui-1.14.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
     },
     {
       "name": "meta",
@@ -435,7 +471,7 @@
     },
     {
       "name": "mime",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/mime-2.0.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/mime-2.1.0",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -453,15 +489,15 @@
     },
     {
       "name": "objective_c",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/objective_c-9.4.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/objective_c-9.6.4",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "package_config",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/package_config-2.2.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/package_config-3.0.0",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.11"
     },
     {
       "name": "path",
@@ -471,39 +507,39 @@
     },
     {
       "name": "path_provider",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider-2.1.5",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider-2.1.7",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.13"
     },
     {
       "name": "path_provider_android",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_android-2.3.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_android-2.3.2",
       "packageUri": "lib/",
-      "languageVersion": "3.9"
+      "languageVersion": "3.13"
     },
     {
       "name": "path_provider_foundation",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_foundation-2.6.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_foundation-2.6.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    {
+      "name": "path_provider_linux",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_linux-2.2.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_platform_interface-2.1.3",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
-      "name": "path_provider_linux",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_linux-2.2.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.19"
-    },
-    {
-      "name": "path_provider_platform_interface",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_platform_interface-2.1.2",
-      "packageUri": "lib/",
-      "languageVersion": "3.0"
-    },
-    {
       "name": "path_provider_windows",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_windows-2.3.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/path_provider_windows-2.3.1",
       "packageUri": "lib/",
-      "languageVersion": "3.2"
+      "languageVersion": "3.13"
     },
     {
       "name": "pausable_timer",
@@ -513,9 +549,9 @@
     },
     {
       "name": "platform",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/platform-3.1.6",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/platform-3.2.0",
       "packageUri": "lib/",
-      "languageVersion": "3.2"
+      "languageVersion": "3.10"
     },
     {
       "name": "plugin_platform_interface",
@@ -525,7 +561,7 @@
     },
     {
       "name": "pool",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/pool-1.5.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/pool-1.5.3",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
@@ -537,45 +573,45 @@
     },
     {
       "name": "provider",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/provider-6.1.5+1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/provider-6.1.6",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.0"
     },
     {
       "name": "pub_semver",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/pub_semver-2.2.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/pub_semver-2.2.1",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
     {
       "name": "pubspec_parse",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/pubspec_parse-1.5.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/pubspec_parse-1.7.0",
       "packageUri": "lib/",
-      "languageVersion": "3.6"
+      "languageVersion": "3.8"
     },
     {
       "name": "record_use",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/record_use-0.6.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/record_use-1.1.1",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "shared_preferences",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shared_preferences-2.5.5",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shared_preferences-2.5.6",
       "packageUri": "lib/",
-      "languageVersion": "3.9"
+      "languageVersion": "3.11"
     },
     {
       "name": "shared_preferences_android",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shared_preferences_android-2.4.26",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shared_preferences_android-2.5.5",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
     {
       "name": "shared_preferences_foundation",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shared_preferences_foundation-2.5.6",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shared_preferences_foundation-2.6.2",
       "packageUri": "lib/",
-      "languageVersion": "3.9"
+      "languageVersion": "3.13"
     },
     {
       "name": "shared_preferences_linux",
@@ -603,9 +639,9 @@
     },
     {
       "name": "shelf",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shelf-1.4.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/shelf-1.4.3",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.9"
     },
     {
       "name": "shelf_web_socket",
@@ -615,9 +651,9 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///home/bubble/fvm/versions/stable/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///home/bubble/fvm/versions/3.50.4/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "source_gen",
@@ -627,7 +663,7 @@
     },
     {
       "name": "source_helper",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/source_helper-1.3.13",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/source_helper-1.6.0",
       "packageUri": "lib/",
       "languageVersion": "3.9"
     },
@@ -639,7 +675,7 @@
     },
     {
       "name": "stack_trace",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/stack_trace-1.12.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/stack_trace-1.12.2",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
@@ -651,9 +687,9 @@
     },
     {
       "name": "stream_transform",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/stream_transform-2.1.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/stream_transform-2.1.2",
       "packageUri": "lib/",
-      "languageVersion": "3.1"
+      "languageVersion": "3.4"
     },
     {
       "name": "string_scanner",
@@ -669,13 +705,13 @@
     },
     {
       "name": "test_api",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/test_api-0.7.12",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/test_api-0.7.14",
       "packageUri": "lib/",
-      "languageVersion": "3.10"
+      "languageVersion": "3.11"
     },
     {
       "name": "toastification",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/toastification-3.2.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/toastification-3.2.2",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -687,33 +723,33 @@
     },
     {
       "name": "url_launcher",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher-6.3.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher-6.3.3",
       "packageUri": "lib/",
-      "languageVersion": "3.6"
+      "languageVersion": "3.11"
     },
     {
       "name": "url_launcher_android",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.32",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_android-6.3.35",
       "packageUri": "lib/",
       "languageVersion": "3.12"
     },
     {
       "name": "url_launcher_ios",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_ios-6.4.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_ios-6.4.2",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "url_launcher_linux",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_linux-3.2.2",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_linux-3.2.3",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.10"
     },
     {
       "name": "url_launcher_macos",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_macos-3.2.5",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_macos-3.2.6",
       "packageUri": "lib/",
-      "languageVersion": "3.9"
+      "languageVersion": "3.10"
     },
     {
       "name": "url_launcher_platform_interface",
@@ -729,31 +765,31 @@
     },
     {
       "name": "url_launcher_windows",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_windows-3.1.5",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/url_launcher_windows-3.1.7",
       "packageUri": "lib/",
-      "languageVersion": "3.8"
+      "languageVersion": "3.12"
     },
     {
       "name": "uuid",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/uuid-4.5.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/uuid-4.7.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
     {
       "name": "vector_math",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/vector_math-2.4.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/vector_math-2.4.4",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
     {
       "name": "very_good_analysis",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/very_good_analysis-10.2.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/very_good_analysis-11.0.0",
       "packageUri": "lib/",
-      "languageVersion": "3.11"
+      "languageVersion": "3.13"
     },
     {
       "name": "vm_service",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/vm_service-15.2.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/vm_service-15.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
     },
@@ -765,9 +801,9 @@
     },
     {
       "name": "web",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/web-1.1.1",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/web-1.1.2",
       "packageUri": "lib/",
-      "languageVersion": "3.4"
+      "languageVersion": "3.13"
     },
     {
       "name": "web_socket",
@@ -783,7 +819,7 @@
     },
     {
       "name": "win32",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/win32-6.3.0",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/win32-6.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.10"
     },
@@ -795,7 +831,7 @@
     },
     {
       "name": "yaml",
-      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/yaml-3.1.3",
+      "rootUri": "file:///home/bubble/.pub-cache/hosted/pub.dev/yaml-3.1.4",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
@@ -807,8 +843,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.13.5",
-  "flutterRoot": "file:///home/bubble/fvm/versions/stable",
-  "flutterVersion": "3.47.7",
+  "generatorVersion": "3.14.4",
+  "flutterRoot": "file:///home/bubble/fvm/versions/3.50.4",
+  "flutterVersion": "3.50.4",
   "pubCache": "file:///home/bubble/.pub-cache"
 }

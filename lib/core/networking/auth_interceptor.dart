@@ -116,7 +116,7 @@ class AuthInterceptor extends Interceptor {
         final refreshSucceeded = await pendingRefresh.future;
         if (!refreshSucceeded) return handler.next(err);
 
-        return _attachTokenAndRetry(uuid, err, handler);
+        return await _attachTokenAndRetry(uuid, err, handler);
       }
 
       final completer = Completer<bool>();
@@ -129,7 +129,9 @@ class AuthInterceptor extends Interceptor {
 
       await res.fold(
         (refreshErr) async {
-          log('Token refresh failed for $uuid — keeping account, surfacing error');
+          log(
+            'Token refresh failed for $uuid — keeping account, surfacing error',
+          );
           completer.complete(false);
           _platformRefreshCompleters.remove(uuid);
           handler.next(err);
@@ -165,7 +167,8 @@ class AuthInterceptor extends Interceptor {
     final token = await tokenService.getAccessToken(tokenHash);
     await token.fold(
       (_) async => handler.next(err),
-      (accessToken) async => _retry(err.requestOptions, accessToken, handler),
+      (accessToken) async =>
+          await _retry(err.requestOptions, accessToken, handler),
     );
   }
 

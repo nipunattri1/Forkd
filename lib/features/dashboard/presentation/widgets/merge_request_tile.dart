@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/features/dashboard/domain/entities/merge_request_entity.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/merge_request_presenter.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Maps the design's semantic tones onto [ForkdThemeColors], so light/dark
 /// come for free from the theme.

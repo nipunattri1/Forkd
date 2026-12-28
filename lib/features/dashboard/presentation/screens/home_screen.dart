@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/core/widgets/forkd_scaffold.dart';
@@ -20,6 +19,7 @@ import 'package:forkd/features/dashboard/presentation/widgets/merge_request_tile
 import 'package:forkd/features/dashboard/presentation/widgets/pipeline_tile.dart';
 import 'package:forkd/features/dashboard/presentation/widgets/todo_tile.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -48,9 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<DashboardBloc>(
-          create: (context) => di(),
-        ),
+        BlocProvider<DashboardBloc>(create: (context) => di()),
         BlocProvider<MergeRequestsBloc>(
           create: (context) => di()..add(const MergeRequestsEvent.started()),
         ),
@@ -402,9 +400,8 @@ class _TodoFeed extends StatelessWidget {
               title: 'Failed to load to-dos',
               message: e.err.toString(),
               color: Theme.of(context).colorScheme.error,
-              onRetry: () => context.read<TodosBloc>().add(
-                const TodosEvent.started(),
-              ),
+              onRetry: () =>
+                  context.read<TodosBloc>().add(const TodosEvent.started()),
             ),
           ),
         ),
@@ -436,12 +433,7 @@ class _TodoList extends StatelessWidget {
         children.add(_GroupHeader(next.label));
       }
       children
-        ..add(
-          TodoTile(
-            item: item,
-            onMarkDone: () => _markDone(context, item),
-          ),
-        )
+        ..add(TodoTile(item: item, onMarkDone: () => _markDone(context, item)))
         ..add(const Divider());
     }
     return ListView(
@@ -531,10 +523,8 @@ class _MergeRequestFeed extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   itemCount: d.items.length,
                   separatorBuilder: (context, index) => const Divider(),
-                  itemBuilder: (context, i) => MergeRequestTile(
-                    item: d.items[i],
-                    onTap: () {},
-                  ),
+                  itemBuilder: (context, i) =>
+                      MergeRequestTile(item: d.items[i], onTap: () {}),
                 ),
         ),
       ),
@@ -622,9 +612,9 @@ class _ComingSoon extends StatelessWidget {
       body: Center(
         child: Text(
           '$title is coming soon',
-          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-            color: scheme.onSurfaceVariant,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium!.copyWith(color: scheme.onSurfaceVariant),
         ),
       ),
     );

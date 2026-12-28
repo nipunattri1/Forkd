@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
@@ -8,6 +7,7 @@ import 'package:forkd/features/dashboard/domain/repositories/project_repository.
 import 'package:forkd/features/dashboard/domain/value_objects/project_tab.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/projects_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/screens/projects_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _FakeProjectRepository implements ProjectRepository {
   _FakeProjectRepository(this.items);

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/features/dashboard/domain/entities/pipeline_entity.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/pipeline_presenter.dart';
 import 'package:forkd/features/dashboard/presentation/widgets/merge_request_tile.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One pipeline row: overall status, commit title, project, branch and the
 /// per-stage run.
