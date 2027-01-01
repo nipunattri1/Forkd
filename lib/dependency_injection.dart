@@ -26,6 +26,12 @@ import 'package:forkd/features/dashboard/domain/repositories/merge_request_repos
 import 'package:forkd/features/dashboard/domain/repositories/todo_repository.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
+import 'package:forkd/features/issues/application/use_cases/fetch_issue.dart';
+import 'package:forkd/features/issues/application/use_cases/fetch_issues.dart';
+import 'package:forkd/features/issues/data/platforms/gitlab/gitlab_issue_repository.dart';
+import 'package:forkd/features/issues/domain/repositories/issue_repository.dart';
+import 'package:forkd/features/issues/presentation/bloc/issue_detail_bloc.dart';
+import 'package:forkd/features/issues/presentation/bloc/issues_bloc.dart';
 import 'package:forkd/features/pipelines/application/use_cases/fetch_pipelines.dart';
 import 'package:forkd/features/pipelines/data/platforms/gitlab/gitlab_pipeline_repository.dart';
 import 'package:forkd/features/pipelines/domain/repositories/pipeline_repository.dart';
@@ -70,6 +76,8 @@ void _configureBlocs() {
     // Factories: HomeScreen's BlocProvider creates (and closes) one per screen.
     ..registerFactory<DashboardBloc>(DashboardBloc.new)
     ..registerFactory<MergeRequestsBloc>(() => MergeRequestsBloc(di()))
+    ..registerFactory<IssuesBloc>(() => IssuesBloc(di()))
+    ..registerFactory<IssueDetailBloc>(() => IssueDetailBloc(di()))
     ..registerFactory<TodosBloc>(() => TodosBloc(di(), di()))
     ..registerFactory<ProjectsBloc>(() => ProjectsBloc(di()))
     ..registerFactory<PipelinesBloc>(() => PipelinesBloc(di()));
@@ -121,6 +129,8 @@ void _configureUseCases() {
       () => FetchMergeRequests(di<MergeRequestRepository>()),
     )
     ..registerLazySingleton(() => FetchTodos(di<TodoRepository>()))
+    ..registerLazySingleton(() => FetchIssues(di<IssueRepository>()))
+    ..registerLazySingleton(() => FetchIssue(di<IssueRepository>()))
     ..registerLazySingleton(() => MarkTodoDone(di<TodoRepository>()))
     ..registerLazySingleton(() => FetchProjects(di<ProjectRepository>()))
     ..registerLazySingleton(() => FetchPipelines(di<PipelineRepository>()));
@@ -148,6 +158,12 @@ void _configureRepsositories() {
     // );
     ..registerLazySingleton<MergeRequestRepository>(
       () => GitlabMergeRequestRepository(
+        accountsService: di<ForkdAccountsDataSource>(),
+        dio: di<Dio>(),
+      ),
+    )
+    ..registerLazySingleton<IssueRepository>(
+      () => GitlabIssueRepository(
         accountsService: di<ForkdAccountsDataSource>(),
         dio: di<Dio>(),
       ),

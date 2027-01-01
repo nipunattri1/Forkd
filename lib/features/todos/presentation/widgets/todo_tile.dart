@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/core/utils/utils.dart';
+import 'package:forkd/core/widgets/liquid_swipe.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/todo_presenter.dart';
 import 'package:forkd/features/todos/domain/entities/todo_entity.dart';
-import 'package:forkd/core/widgets/liquid_swipe.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -8,7 +8,9 @@ import 'package:forkd/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/todo_presenter.dart';
 import 'package:forkd/features/dashboard/presentation/widgets/dashboard_chrome.dart';
-import 'package:forkd/features/dashboard/presentation/widgets/dashboard_states.dart';
+import 'package:forkd/features/issues/presentation/bloc/issues_bloc.dart';
+import 'package:forkd/features/issues/presentation/widgets/issues_feed.dart';
+import 'package:forkd/features/issues/presentation/widgets/issues_filters.dart';
 import 'package:forkd/features/merge_requests/presentation/widgets/merge_request_feed.dart';
 import 'package:forkd/features/merge_requests/presentation/widgets/merge_request_filters.dart';
 import 'package:forkd/features/pipelines/presentation/widgets/pipeline_feed.dart';
@@ -131,6 +133,8 @@ class HomeScreen extends StatelessWidget {
                 const TodoFilters()
               else if (section == DashboardSection.mergeRequests)
                 const MergeRequestFilters()
+              else if (section == DashboardSection.issues)
+                const IssuesFilters()
               else if (section == DashboardSection.pipelines)
                 const DashboardFilterBar(
                   filterLabel: 'Your pipelines · All statuses',
@@ -141,10 +145,8 @@ class HomeScreen extends StatelessWidget {
                 child: switch (section) {
                   DashboardSection.todo => const TodoFeed(),
                   DashboardSection.mergeRequests => const MergeRequestFeed(),
+                  DashboardSection.issues => const IssuesFeed(),
                   DashboardSection.pipelines => const PipelineFeed(),
-                  _ => const DashboardPlaceholder(
-                    child: Text('Nothing here yet'),
-                  ),
                 },
               ),
             ],
@@ -165,30 +167,39 @@ class _DashboardTabStrip extends StatelessWidget {
     return BlocBuilder<TodosBloc, TodosState>(
       builder: (context, todoState) =>
           BlocBuilder<MergeRequestsBloc, MergeRequestsState>(
-            builder: (context, mrState) => DashboardTabs(
-              selectedIndex: section.index,
-              onChanged: (i) => context.read<DashboardBloc>().add(
-                DashboardEvent.sectionChanged(DashboardSection.values[i]),
-              ),
-              tabs: [
-                DashboardTab(
-                  'To-Do',
-                  count: todoState.maybeMap(
-                    data: (d) => '${d.items.length}',
-                    orElse: () => null,
+            builder: (context, mrState) =>
+                BlocBuilder<IssuesBloc, IssuesState>(
+                  builder: (context, issueState) => DashboardTabs(
+                    selectedIndex: section.index,
+                    onChanged: (i) => context.read<DashboardBloc>().add(
+                      DashboardEvent.sectionChanged(DashboardSection.values[i]),
+                    ),
+                    tabs: [
+                      DashboardTab(
+                        'To-Do',
+                        count: todoState.maybeMap(
+                          data: (d) => '${d.items.length}',
+                          orElse: () => null,
+                        ),
+                      ),
+                      DashboardTab(
+                        'MR',
+                        count: mrState.maybeMap(
+                          data: (d) => '${d.items.length}',
+                          orElse: () => null,
+                        ),
+                      ),
+                      DashboardTab(
+                        'Issues',
+                        count: issueState.maybeMap(
+                          data: (d) => '${d.items.length}',
+                          orElse: () => null,
+                        ),
+                      ),
+                      const DashboardTab('Pipelines'),
+                    ],
                   ),
                 ),
-                DashboardTab(
-                  'MR',
-                  count: mrState.maybeMap(
-                    data: (d) => '${d.items.length}',
-                    orElse: () => null,
-                  ),
-                ),
-                const DashboardTab('Issues'),
-                const DashboardTab('Pipelines'),
-              ],
-            ),
           ),
     );
   }

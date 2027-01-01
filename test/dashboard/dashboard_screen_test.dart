@@ -23,6 +23,10 @@ import 'package:forkd/features/dashboard/domain/repositories/todo_repository.dar
 import 'package:forkd/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/screens/dashbaord_screen.dart';
+import 'package:forkd/features/issues/application/use_cases/fetch_issues.dart';
+import 'package:forkd/features/issues/domain/entities/issue_entity.dart';
+import 'package:forkd/features/issues/domain/repositories/issue_repository.dart';
+import 'package:forkd/features/issues/presentation/bloc/issues_bloc.dart';
 import 'package:forkd/features/pipelines/application/use_cases/fetch_pipelines.dart';
 import 'package:forkd/features/pipelines/domain/entities/pipeline_entity.dart';
 import 'package:forkd/features/pipelines/domain/repositories/pipeline_repository.dart';
@@ -105,6 +109,14 @@ class _FakeMergeRequestRepository implements MergeRequestRepository {
   Future<List<MergeRequestEntity>> fetch() async => [];
 }
 
+class _FakeIssueRepository implements IssueRepository {
+  @override
+  Future<List<IssueEntity>> fetch() async => [];
+
+  @override
+  Future<IssueEntity> fetchIssue({required int projectId, required int iid}) async => throw Exception('unused');
+}
+
 class _FakeTodoRepository implements TodoRepository {
   @override
   Future<List<TodoEntity>> fetch({
@@ -145,6 +157,7 @@ void _touchProviders(WidgetTester tester) {
   tester.element(find.byType(IndexedStack).first)
     ..read<DashboardBloc>()
     ..read<MergeRequestsBloc>()
+    ..read<IssuesBloc>()
     ..read<TodosBloc>()
     ..read<ProjectsBloc>()
     ..read<PipelinesBloc>();
@@ -203,6 +216,10 @@ void main() {
             FetchMergeRequests(_FakeMergeRequestRepository()),
           );
         })
+        ..registerFactory<IssuesBloc>(() {
+          count('issues');
+          return IssuesBloc(FetchIssues(_FakeIssueRepository()));
+        })
         ..registerFactory<TodosBloc>(() {
           count('todos');
           return TodosBloc(
@@ -237,6 +254,7 @@ void main() {
       expect(beforeSwitch.keys, {
         'dashboard',
         'mergeRequests',
+        'issues',
         'todos',
         'projects',
         'pipelines',

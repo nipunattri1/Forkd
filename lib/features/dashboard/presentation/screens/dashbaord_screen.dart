@@ -6,6 +6,7 @@ import 'package:forkd/features/auth/presentation/screens/you_screen.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/screens/home_screen.dart';
+import 'package:forkd/features/issues/presentation/bloc/issues_bloc.dart';
 import 'package:forkd/features/pipelines/presentation/bloc/pipelines_bloc.dart';
 import 'package:forkd/features/projects/presentation/bloc/projects_bloc.dart';
 import 'package:forkd/features/projects/presentation/screens/projects_screen.dart';
@@ -55,6 +56,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               BlocProvider<MergeRequestsBloc>(
                 create: (context) =>
                     di()..add(const MergeRequestsEvent.started()),
+              ),
+              BlocProvider<IssuesBloc>(
+                create: (context) =>
+                    di()..add(const IssuesEvent.started()),
               ),
               BlocProvider<TodosBloc>(
                 create: (context) => di()..add(const TodosEvent.started()),

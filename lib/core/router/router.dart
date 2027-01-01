@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/dependency_injection.dart';
 import 'package:forkd/features/auth/data/datasource/forkd_accounts.dart';
 import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:forkd/features/auth/presentation/views/login.dart';
 import 'package:forkd/features/dashboard/presentation/screens/dashbaord_screen.dart';
+import 'package:forkd/features/issues/presentation/bloc/issue_detail_bloc.dart';
+import 'package:forkd/features/issues/presentation/screens/issue_detail_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
@@ -94,6 +97,21 @@ final router = GoRouter(
     GoRoute(
       path: '/',
       builder: (context, state) => const DashboardScreen(),
+    ),
+    GoRoute(
+      path: '/issues/:projectId/:iid',
+      builder: (context, state) {
+        final projectId = int.tryParse(state.pathParameters['projectId'] ?? '');
+        final iid = int.tryParse(state.pathParameters['iid'] ?? '');
+        if (projectId == null || iid == null) {
+          return const Scaffold(body: Center(child: Text('Invalid issue ID')));
+        }
+        return BlocProvider(
+          create: (_) => di<IssueDetailBloc>()
+            ..add(IssueDetailEvent.started(projectId: projectId, iid: iid)),
+          child: IssueDetailScreen(projectId: projectId, iid: iid),
+        );
+      },
     ),
   ],
 );
