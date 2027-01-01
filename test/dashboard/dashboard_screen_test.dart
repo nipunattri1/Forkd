@@ -107,7 +107,10 @@ class _FakeMergeRequestRepository implements MergeRequestRepository {
 
 class _FakeTodoRepository implements TodoRepository {
   @override
-  Future<List<TodoEntity>> fetch() async => [];
+  Future<List<TodoEntity>> fetch({
+    TodoTargetType? type,
+    TodoAction? action,
+  }) async => [];
 
   @override
   Future<void> markDone(int id) async {}
