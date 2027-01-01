@@ -21,7 +21,7 @@ class LiquidSwipe extends StatefulWidget {
   final Color color;
   final IconData icon;
 
-  /// [complete] plays the same animation, for use by buttons.
+  /// The builder receives a callback that plays the same animation for buttons.
   final Widget Function(BuildContext context, VoidCallback complete) builder;
 
   @override
@@ -73,7 +73,7 @@ class _LiquidSwipeState extends State<LiquidSwipe>
     _drag = (_drag - details.delta.dx).clamp(0.0, _width);
     _fingerY = details.localPosition.dy.clamp(0.0, _height);
     final armed = _drag > _width * 0.4;
-    if (armed != _armed) HapticFeedback.selectionClick();
+    if (armed != _armed) HapticFeedback.selectionClick().ignore();
     _armed = armed;
     _pull.value = _drag;
     setState(() {});
@@ -83,9 +83,9 @@ class _LiquidSwipeState extends State<LiquidSwipe>
     if (_busy) return;
     _drag = 0;
     if (_armed) {
-      _complete();
+      _complete().ignore();
     } else {
-      _spring(0);
+      _spring(0).ignore();
     }
   }
 

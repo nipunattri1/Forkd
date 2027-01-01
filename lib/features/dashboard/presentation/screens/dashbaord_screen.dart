@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/widgets/forkd_scaffold.dart';
 import 'package:forkd/dependency_injection.dart';
+import 'package:forkd/features/auth/presentation/screens/you_screen.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/screens/home_screen.dart';
@@ -30,7 +31,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       const HomeScreen(),
       const ProjectsScreen(),
       const _ComingSoon('Explore'),
-      const _ComingSoon('You'),
+      const YouScreen(),
     ];
   }
 

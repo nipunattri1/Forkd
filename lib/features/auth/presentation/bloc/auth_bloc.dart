@@ -62,11 +62,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthState.loading());
     final res = await removeForkdAccountUseCase(event.account);
-    res.match(
-      (_) => emit(const AuthState.error(error: "Couldn't remove Account")),
-      (
-        _,
-      ) async {
+    await res.fold(
+      (_) async =>
+          emit(const AuthState.error(error: "Couldn't remove Account")),
+      (_) async {
         final result = await hydrateAuthUseCase.call();
 
         emit(
