@@ -10,7 +10,7 @@ class AddForkdAccountUsercase extends UseCase<void, AddForkdAccountParams> {
   final ForkdAuthRepo forkdAuthRepo;
 
   @override
-  Future<Either<Exception, void>> call(AddForkdAccountParams params) async {
+  Future<Either<Exception, void>> call(AddForkdAccountParams params) {
     return forkdAuthRepo.addAccount(params.account, params.token);
   }
 }

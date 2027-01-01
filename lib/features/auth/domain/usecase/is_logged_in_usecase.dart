@@ -4,7 +4,7 @@ class IsLoggedInUseCase {
   const IsLoggedInUseCase({required this.forkdAuthRepo});
   final ForkdAuthRepo forkdAuthRepo;
 
-  Future<bool> call() async {
+  Future<bool> call() {
     return forkdAuthRepo.isLoggedIn;
   }
 }

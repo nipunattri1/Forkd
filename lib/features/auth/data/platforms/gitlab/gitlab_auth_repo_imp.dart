@@ -44,7 +44,7 @@ class GitlabAuthRepoImp implements GitlabAuthRepo {
       clientId: clientId,
       onCodeRecived: _onCodeRecived,
     );
-    return res.fold((e) => left(Exception(e.toString())), right);
+    return await res.fold((e) => left(Exception(e.toString())), right);
   }
 
   Future<(AccountEntity, TokenModel)> _onCodeRecived({

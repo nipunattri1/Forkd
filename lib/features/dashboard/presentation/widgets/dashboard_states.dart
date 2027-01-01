@@ -46,14 +46,14 @@ class DashboardErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.all(Space.lg),
+      padding: const EdgeInsets.all(Gap.l),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Symbols.error_outline, size: 48, color: color),
-          const SizedBox(height: Space.lg),
+          const SizedBox(height: Gap.l),
           Text(title, style: theme.textTheme.titleMedium),
-          const SizedBox(height: Space.sm),
+          const SizedBox(height: Gap.s),
           Text(
             message,
             textAlign: TextAlign.center,
@@ -61,7 +61,7 @@ class DashboardErrorView extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: Space.xl),
+          const SizedBox(height: Gap.l),
           FilledButton.icon(
             onPressed: onRetry,
             icon: const Icon(Symbols.refresh),

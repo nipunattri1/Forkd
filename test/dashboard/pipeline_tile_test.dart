@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/features/dashboard/domain/entities/merge_request_entity.dart';
-import 'package:forkd/features/dashboard/domain/entities/pipeline_entity.dart';
-import 'package:forkd/features/dashboard/presentation/widgets/pipeline_tile.dart';
+import 'package:forkd/features/pipelines/domain/entities/pipeline_entity.dart';
+import 'package:forkd/features/pipelines/presentation/widgets/pipeline_tile.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 

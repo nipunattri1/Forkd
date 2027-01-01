@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
-import 'package:forkd/features/dashboard/domain/entities/project_entity.dart';
-import 'package:forkd/features/dashboard/presentation/widgets/project_tile.dart';
+import 'package:forkd/features/projects/domain/entities/project_entity.dart';
+import 'package:forkd/features/projects/presentation/widgets/project_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

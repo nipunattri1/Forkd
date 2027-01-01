@@ -56,13 +56,14 @@ extension MergeRequestsEventPatterns on MergeRequestsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Refreshed value)?  refreshed,TResult Function( _FilterChanged value)?  filterChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Refreshed value)?  refreshed,TResult Function( _FiltersChanged value)?  filtersChanged,TResult Function( _SortChanged value)?  sortChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case _Refreshed() when refreshed != null:
-return refreshed(_that);case _FilterChanged() when filterChanged != null:
-return filterChanged(_that);case _:
+return refreshed(_that);case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that);case _SortChanged() when sortChanged != null:
+return sortChanged(_that);case _:
   return orElse();
 
 }
@@ -80,13 +81,14 @@ return filterChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Refreshed value)  refreshed,required TResult Function( _FilterChanged value)  filterChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Refreshed value)  refreshed,required TResult Function( _FiltersChanged value)  filtersChanged,required TResult Function( _SortChanged value)  sortChanged,}){
 final _that = this;
 switch (_that) {
 case _Started():
 return started(_that);case _Refreshed():
-return refreshed(_that);case _FilterChanged():
-return filterChanged(_that);case _:
+return refreshed(_that);case _FiltersChanged():
+return filtersChanged(_that);case _SortChanged():
+return sortChanged(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -103,13 +105,14 @@ return filterChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Refreshed value)?  refreshed,TResult? Function( _FilterChanged value)?  filterChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Refreshed value)?  refreshed,TResult? Function( _FiltersChanged value)?  filtersChanged,TResult? Function( _SortChanged value)?  sortChanged,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case _Refreshed() when refreshed != null:
-return refreshed(_that);case _FilterChanged() when filterChanged != null:
-return filterChanged(_that);case _:
+return refreshed(_that);case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that);case _SortChanged() when sortChanged != null:
+return sortChanged(_that);case _:
   return null;
 
 }
@@ -126,12 +129,13 @@ return filterChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshed,TResult Function( MergeRequestFilter filter)?  filterChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshed,TResult Function( Set<MrScope> scopes,  Set<MrStatus> statuses)?  filtersChanged,TResult Function( MrSort sort)?  sortChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _Refreshed() when refreshed != null:
-return refreshed();case _FilterChanged() when filterChanged != null:
-return filterChanged(_that.filter);case _:
+return refreshed();case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that.scopes,_that.statuses);case _SortChanged() when sortChanged != null:
+return sortChanged(_that.sort);case _:
   return orElse();
 
 }
@@ -149,12 +153,13 @@ return filterChanged(_that.filter);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshed,required TResult Function( MergeRequestFilter filter)  filterChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshed,required TResult Function( Set<MrScope> scopes,  Set<MrStatus> statuses)  filtersChanged,required TResult Function( MrSort sort)  sortChanged,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _Refreshed():
-return refreshed();case _FilterChanged():
-return filterChanged(_that.filter);case _:
+return refreshed();case _FiltersChanged():
+return filtersChanged(_that.scopes,_that.statuses);case _SortChanged():
+return sortChanged(_that.sort);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -171,12 +176,13 @@ return filterChanged(_that.filter);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshed,TResult? Function( MergeRequestFilter filter)?  filterChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshed,TResult? Function( Set<MrScope> scopes,  Set<MrStatus> statuses)?  filtersChanged,TResult? Function( MrSort sort)?  sortChanged,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _Refreshed() when refreshed != null:
-return refreshed();case _FilterChanged() when filterChanged != null:
-return filterChanged(_that.filter);case _:
+return refreshed();case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that.scopes,_that.statuses);case _SortChanged() when sortChanged != null:
+return sortChanged(_that.sort);case _:
   return null;
 
 }
@@ -251,45 +257,58 @@ String toString() {
 /// @nodoc
 
 
-class _FilterChanged implements MergeRequestsEvent {
-  const _FilterChanged(this.filter);
+class _FiltersChanged implements MergeRequestsEvent {
+  const _FiltersChanged({required  Set<MrScope> scopes, required  Set<MrStatus> statuses}): _scopes = scopes,_statuses = statuses;
   
 
- final  MergeRequestFilter filter;
+ final  Set<MrScope> _scopes;
+ Set<MrScope> get scopes {
+  if (_scopes is EqualUnmodifiableSetView) return _scopes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_scopes);
+}
+
+ final  Set<MrStatus> _statuses;
+ Set<MrStatus> get statuses {
+  if (_statuses is EqualUnmodifiableSetView) return _statuses;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_statuses);
+}
+
 
 /// Create a copy of MergeRequestsEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$FilterChangedCopyWith<_FilterChanged> get copyWith => __$FilterChangedCopyWithImpl<_FilterChanged>(this, _$identity);
+_$FiltersChangedCopyWith<_FiltersChanged> get copyWith => __$FiltersChangedCopyWithImpl<_FiltersChanged>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterChanged&&(identical(other.filter, filter) || other.filter == filter));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FiltersChanged&&const DeepCollectionEquality().equals(other.scopes, _scopes)&&const DeepCollectionEquality().equals(other.statuses, _statuses));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,filter);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_scopes),const DeepCollectionEquality().hash(_statuses));
 }
 
 @override
 String toString() {
-    return 'MergeRequestsEvent.filterChanged(filter: $filter)';
+    return 'MergeRequestsEvent.filtersChanged(scopes: $scopes, statuses: $statuses)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$FilterChangedCopyWith<$Res> implements $MergeRequestsEventCopyWith<$Res> {
-  factory _$FilterChangedCopyWith(_FilterChanged value, $Res Function(_FilterChanged) _then) = __$FilterChangedCopyWithImpl;
+abstract mixin class _$FiltersChangedCopyWith<$Res> implements $MergeRequestsEventCopyWith<$Res> {
+  factory _$FiltersChangedCopyWith(_FiltersChanged value, $Res Function(_FiltersChanged) _then) = __$FiltersChangedCopyWithImpl;
 @useResult
 $Res call({
- MergeRequestFilter filter
+ Set<MrScope> scopes, Set<MrStatus> statuses
 });
 
 
@@ -297,19 +316,88 @@ $Res call({
 
 }
 /// @nodoc
-class __$FilterChangedCopyWithImpl<$Res>
-    implements _$FilterChangedCopyWith<$Res> {
-  __$FilterChangedCopyWithImpl(this._self, this._then);
+class __$FiltersChangedCopyWithImpl<$Res>
+    implements _$FiltersChangedCopyWith<$Res> {
+  __$FiltersChangedCopyWithImpl(this._self, this._then);
 
-  final _FilterChanged _self;
-  final $Res Function(_FilterChanged) _then;
+  final _FiltersChanged _self;
+  final $Res Function(_FiltersChanged) _then;
 
 /// Create a copy of MergeRequestsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? filter = null,}) {
-  return _then(_FilterChanged(
-null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as MergeRequestFilter,
+@pragma('vm:prefer-inline') $Res call({Object? scopes = null,Object? statuses = null,}) {
+  return _then(_FiltersChanged(
+scopes: null == scopes ? _self._scopes : scopes // ignore: cast_nullable_to_non_nullable
+as Set<MrScope>,statuses: null == statuses ? _self._statuses : statuses // ignore: cast_nullable_to_non_nullable
+as Set<MrStatus>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _SortChanged implements MergeRequestsEvent {
+  const _SortChanged(this.sort);
+  
+
+ final  MrSort sort;
+
+/// Create a copy of MergeRequestsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SortChangedCopyWith<_SortChanged> get copyWith => __$SortChangedCopyWithImpl<_SortChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SortChanged&&(identical(other.sort, sort) || other.sort == sort));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,sort);
+}
+
+@override
+String toString() {
+    return 'MergeRequestsEvent.sortChanged(sort: $sort)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SortChangedCopyWith<$Res> implements $MergeRequestsEventCopyWith<$Res> {
+  factory _$SortChangedCopyWith(_SortChanged value, $Res Function(_SortChanged) _then) = __$SortChangedCopyWithImpl;
+@useResult
+$Res call({
+ MrSort sort
+});
+
+
+
+
+}
+/// @nodoc
+class __$SortChangedCopyWithImpl<$Res>
+    implements _$SortChangedCopyWith<$Res> {
+  __$SortChangedCopyWithImpl(this._self, this._then);
+
+  final _SortChanged _self;
+  final $Res Function(_SortChanged) _then;
+
+/// Create a copy of MergeRequestsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? sort = null,}) {
+  return _then(_SortChanged(
+null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
+as MrSort,
   ));
 }
 
@@ -319,66 +407,30 @@ as MergeRequestFilter,
 /// @nodoc
 mixin _$MergeRequestsState {
 
- MergeRequestFilter get filter;
-/// Create a copy of MergeRequestsState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$MergeRequestsStateCopyWith<MergeRequestsState> get copyWith => _$MergeRequestsStateCopyWithImpl<MergeRequestsState>(this as MergeRequestsState, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as MergeRequestsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MergeRequestsState&&(identical(other.filter, _this.filter) || other.filter == _this.filter));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MergeRequestsState);
 }
 
 
 @override
-int get hashCode {
-  final _this = this as MergeRequestsState;
-  return Object.hash(runtimeType,_this.filter);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  final _this = this as MergeRequestsState;
-  return 'MergeRequestsState(filter: ${_this.filter})';
+    return 'MergeRequestsState()';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $MergeRequestsStateCopyWith<$Res>  {
-  factory $MergeRequestsStateCopyWith(MergeRequestsState value, $Res Function(MergeRequestsState) _then) = _$MergeRequestsStateCopyWithImpl;
-@useResult
-$Res call({
- MergeRequestFilter filter
-});
-
-
-
-
-}
-/// @nodoc
-class _$MergeRequestsStateCopyWithImpl<$Res>
-    implements $MergeRequestsStateCopyWith<$Res> {
-  _$MergeRequestsStateCopyWithImpl(this._self, this._then);
-
-  final MergeRequestsState _self;
-  final $Res Function(MergeRequestsState) _then;
-
-/// Create a copy of MergeRequestsState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? filter = null,}) {
-  return _then(_self.copyWith(
-filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as MergeRequestFilter,
-  ));
-}
-
+class $MergeRequestsStateCopyWith<$Res>  {
+$MergeRequestsStateCopyWith(MergeRequestsState _, $Res Function(MergeRequestsState) __);
 }
 
 
@@ -463,12 +515,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( MergeRequestFilter filter)?  loading,TResult Function( List<MergeRequestEntity> items,  MergeRequestFilter filter,  bool isRefreshing)?  data,TResult Function( Object err,  MergeRequestFilter filter)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<MergeRequestEntity> items,  Set<MrScope> scopes,  Set<MrStatus> statuses,  MrSort sort,  bool isRefreshing)?  data,TResult Function( Object err)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
-return loading(_that.filter);case _Data() when data != null:
-return data(_that.items,_that.filter,_that.isRefreshing);case _Error() when error != null:
-return error(_that.err,_that.filter);case _:
+return loading();case _Data() when data != null:
+return data(_that.items,_that.scopes,_that.statuses,_that.sort,_that.isRefreshing);case _Error() when error != null:
+return error(_that.err);case _:
   return orElse();
 
 }
@@ -486,12 +538,12 @@ return error(_that.err,_that.filter);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( MergeRequestFilter filter)  loading,required TResult Function( List<MergeRequestEntity> items,  MergeRequestFilter filter,  bool isRefreshing)  data,required TResult Function( Object err,  MergeRequestFilter filter)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<MergeRequestEntity> items,  Set<MrScope> scopes,  Set<MrStatus> statuses,  MrSort sort,  bool isRefreshing)  data,required TResult Function( Object err)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
-return loading(_that.filter);case _Data():
-return data(_that.items,_that.filter,_that.isRefreshing);case _Error():
-return error(_that.err,_that.filter);}
+return loading();case _Data():
+return data(_that.items,_that.scopes,_that.statuses,_that.sort,_that.isRefreshing);case _Error():
+return error(_that.err);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -505,12 +557,12 @@ return error(_that.err,_that.filter);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( MergeRequestFilter filter)?  loading,TResult? Function( List<MergeRequestEntity> items,  MergeRequestFilter filter,  bool isRefreshing)?  data,TResult? Function( Object err,  MergeRequestFilter filter)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<MergeRequestEntity> items,  Set<MrScope> scopes,  Set<MrStatus> statuses,  MrSort sort,  bool isRefreshing)?  data,TResult? Function( Object err)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
-return loading(_that.filter);case _Data() when data != null:
-return data(_that.items,_that.filter,_that.isRefreshing);case _Error() when error != null:
-return error(_that.err,_that.filter);case _:
+return loading();case _Data() when data != null:
+return data(_that.items,_that.scopes,_that.statuses,_that.sort,_that.isRefreshing);case _Error() when error != null:
+return error(_that.err);case _:
   return null;
 
 }
@@ -522,75 +574,39 @@ return error(_that.err,_that.filter);case _:
 
 
 class _Loading implements MergeRequestsState {
-  const _Loading({required this.filter});
+  const _Loading();
   
 
-@override final  MergeRequestFilter filter;
 
-/// Create a copy of MergeRequestsState
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$LoadingCopyWith<_Loading> get copyWith => __$LoadingCopyWithImpl<_Loading>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading&&(identical(other.filter, filter) || other.filter == filter));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading);
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,filter);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'MergeRequestsState.loading(filter: $filter)';
+    return 'MergeRequestsState.loading()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class _$LoadingCopyWith<$Res> implements $MergeRequestsStateCopyWith<$Res> {
-  factory _$LoadingCopyWith(_Loading value, $Res Function(_Loading) _then) = __$LoadingCopyWithImpl;
-@override @useResult
-$Res call({
- MergeRequestFilter filter
-});
 
 
-
-
-}
-/// @nodoc
-class __$LoadingCopyWithImpl<$Res>
-    implements _$LoadingCopyWith<$Res> {
-  __$LoadingCopyWithImpl(this._self, this._then);
-
-  final _Loading _self;
-  final $Res Function(_Loading) _then;
-
-/// Create a copy of MergeRequestsState
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? filter = null,}) {
-  return _then(_Loading(
-filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as MergeRequestFilter,
-  ));
-}
-
-
-}
 
 /// @nodoc
 
 
 class _Data implements MergeRequestsState {
-  const _Data({required  List<MergeRequestEntity> items, required this.filter, this.isRefreshing = false}): _items = items;
+  const _Data({required  List<MergeRequestEntity> items,  Set<MrScope> scopes = const <MrScope>{},  Set<MrStatus> statuses = const <MrStatus>{}, this.sort = MrSort.updated, this.isRefreshing = false}): _items = items,_scopes = scopes,_statuses = statuses;
   
 
  final  List<MergeRequestEntity> _items;
@@ -600,12 +616,26 @@ class _Data implements MergeRequestsState {
   return EqualUnmodifiableListView(_items);
 }
 
-@override final  MergeRequestFilter filter;
+ final  Set<MrScope> _scopes;
+@JsonKey() Set<MrScope> get scopes {
+  if (_scopes is EqualUnmodifiableSetView) return _scopes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_scopes);
+}
+
+ final  Set<MrStatus> _statuses;
+@JsonKey() Set<MrStatus> get statuses {
+  if (_statuses is EqualUnmodifiableSetView) return _statuses;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_statuses);
+}
+
+@JsonKey() final  MrSort sort;
 @JsonKey() final  bool isRefreshing;
 
 /// Create a copy of MergeRequestsState
 /// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
+@JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 _$DataCopyWith<_Data> get copyWith => __$DataCopyWithImpl<_Data>(this, _$identity);
 
@@ -613,18 +643,18 @@ _$DataCopyWith<_Data> get copyWith => __$DataCopyWithImpl<_Data>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Data&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Data&&const DeepCollectionEquality().equals(other.items, _items)&&const DeepCollectionEquality().equals(other.scopes, _scopes)&&const DeepCollectionEquality().equals(other.statuses, _statuses)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),filter,isRefreshing);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_scopes),const DeepCollectionEquality().hash(_statuses),sort,isRefreshing);
 }
 
 @override
 String toString() {
-    return 'MergeRequestsState.data(items: $items, filter: $filter, isRefreshing: $isRefreshing)';
+    return 'MergeRequestsState.data(items: $items, scopes: $scopes, statuses: $statuses, sort: $sort, isRefreshing: $isRefreshing)';
 }
 
 
@@ -633,9 +663,9 @@ String toString() {
 /// @nodoc
 abstract mixin class _$DataCopyWith<$Res> implements $MergeRequestsStateCopyWith<$Res> {
   factory _$DataCopyWith(_Data value, $Res Function(_Data) _then) = __$DataCopyWithImpl;
-@override @useResult
+@useResult
 $Res call({
- List<MergeRequestEntity> items, MergeRequestFilter filter, bool isRefreshing
+ List<MergeRequestEntity> items, Set<MrScope> scopes, Set<MrStatus> statuses, MrSort sort, bool isRefreshing
 });
 
 
@@ -652,11 +682,13 @@ class __$DataCopyWithImpl<$Res>
 
 /// Create a copy of MergeRequestsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? filter = null,Object? isRefreshing = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? scopes = null,Object? statuses = null,Object? sort = null,Object? isRefreshing = null,}) {
   return _then(_Data(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<MergeRequestEntity>,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as MergeRequestFilter,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
+as List<MergeRequestEntity>,scopes: null == scopes ? _self._scopes : scopes // ignore: cast_nullable_to_non_nullable
+as Set<MrScope>,statuses: null == statuses ? _self._statuses : statuses // ignore: cast_nullable_to_non_nullable
+as Set<MrStatus>,sort: null == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
+as MrSort,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -668,15 +700,14 @@ as bool,
 
 
 class _Error implements MergeRequestsState {
-  const _Error({required this.err, required this.filter});
+  const _Error({required this.err});
   
 
  final  Object err;
-@override final  MergeRequestFilter filter;
 
 /// Create a copy of MergeRequestsState
 /// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
+@JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 _$ErrorCopyWith<_Error> get copyWith => __$ErrorCopyWithImpl<_Error>(this, _$identity);
 
@@ -684,18 +715,18 @@ _$ErrorCopyWith<_Error> get copyWith => __$ErrorCopyWithImpl<_Error>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Error&&const DeepCollectionEquality().equals(other.err, err)&&(identical(other.filter, filter) || other.filter == filter));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Error&&const DeepCollectionEquality().equals(other.err, err));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(err),filter);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(err));
 }
 
 @override
 String toString() {
-    return 'MergeRequestsState.error(err: $err, filter: $filter)';
+    return 'MergeRequestsState.error(err: $err)';
 }
 
 
@@ -704,9 +735,9 @@ String toString() {
 /// @nodoc
 abstract mixin class _$ErrorCopyWith<$Res> implements $MergeRequestsStateCopyWith<$Res> {
   factory _$ErrorCopyWith(_Error value, $Res Function(_Error) _then) = __$ErrorCopyWithImpl;
-@override @useResult
+@useResult
 $Res call({
- Object err, MergeRequestFilter filter
+ Object err
 });
 
 
@@ -723,10 +754,9 @@ class __$ErrorCopyWithImpl<$Res>
 
 /// Create a copy of MergeRequestsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? err = null,Object? filter = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? err = null,}) {
   return _then(_Error(
-err: null == err ? _self.err : err ,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as MergeRequestFilter,
+err: null == err ? _self.err : err ,
   ));
 }
 

@@ -2,8 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:forkd/core/networking/networking_helpers.dart';
 import 'package:forkd/dependency_injection.dart';
 import 'package:forkd/features/auth/data/datasource/forkd_accounts.dart';
-import 'package:forkd/features/dashboard/domain/entities/todo_entity.dart';
 import 'package:forkd/features/dashboard/domain/repositories/todo_repository.dart';
+import 'package:forkd/features/todos/domain/entities/todo_entity.dart';
 import 'package:logger/logger.dart';
 
 /// Real GitLab REST API v4 backed implementation of [TodoRepository].

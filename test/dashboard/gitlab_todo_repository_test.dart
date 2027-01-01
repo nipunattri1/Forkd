@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forkd/features/dashboard/data/platforms/gitlab/gitlab_todo_repository.dart';
-import 'package:forkd/features/dashboard/domain/entities/todo_entity.dart';
 import 'package:forkd/features/dashboard/presentation/mappers/todo_presenter.dart';
+import 'package:forkd/features/todos/domain/entities/todo_entity.dart';
 
 void main() {
   group('GitlabTodoRepository.fromMap', () {

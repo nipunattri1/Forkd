@@ -4,7 +4,7 @@ import 'package:forkd/dependency_injection.dart';
 import 'package:forkd/features/auth/data/datasource/forkd_accounts.dart';
 import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:forkd/features/auth/presentation/views/login.dart';
-import 'package:forkd/features/dashboard/presentation/screens/home_screen.dart';
+import 'package:forkd/features/dashboard/presentation/screens/dashbaord_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
@@ -93,7 +93,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: '/',
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const DashboardScreen(),
     ),
   ],
 );

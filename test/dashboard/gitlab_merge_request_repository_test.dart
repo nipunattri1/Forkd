@@ -14,6 +14,8 @@ void main() {
         'source_branch': 'fix/ledger-rounding',
         'target_branch': 'main',
         'updated_at': '2026-10-17T10:00:00.000Z',
+        'created_at': '2026-10-15T08:00:00.000Z',
+        'state': 'opened',
         'detailed_merge_status': 'unblocked',
         'user_notes_count': 6,
         'labels': [
@@ -30,6 +32,8 @@ void main() {
       expect(entity.pipeline, PipelineStatus.success);
       expect(entity.comments, 6);
       expect(entity.labels.map((l) => l.name), ['bug', 'priority']);
+      expect(entity.state, MrStatus.opened);
+      expect(entity.createdAt, DateTime.utc(2026, 10, 15, 8));
     });
 
     test('maps blocked detailed_merge_status to failed', () {
@@ -73,6 +77,29 @@ void main() {
       expect(entity.projectPath, 'project_9');
     });
 
+    test('maps merged and closed states', () {
+      Map<String, dynamic> raw(String state) => {
+        'iid': 1,
+        'project_id': 9,
+        'project': {'path_with_namespace': 'acme/app'},
+        'title': 'x',
+        'source_branch': 'a',
+        'target_branch': 'b',
+        'updated_at': '2026-10-17T10:00:00.000Z',
+        'detailed_merge_status': 'unblocked',
+        'state': state,
+      };
+
+      expect(
+        GitlabMergeRequestRepository.fromMap(raw('merged')).state,
+        MrStatus.merged,
+      );
+      expect(
+        GitlabMergeRequestRepository.fromMap(raw('closed')).state,
+        MrStatus.closed,
+      );
+    });
+
     test('handles absent labels gracefully', () {
       final entity = GitlabMergeRequestRepository.fromMap({
         'iid': 1,
@@ -88,6 +115,33 @@ void main() {
     });
   });
 
+  group('mergeScoped', () {
+    test('dedupes MRs across scopes and unions their scopes', () {
+      Map<String, dynamic> raw(int iid, String project) => {
+        'iid': iid,
+        'project_id': 9,
+        'project': {'path_with_namespace': project},
+        'title': 'x',
+        'source_branch': 'a',
+        'target_branch': 'b',
+        'updated_at': '2026-10-17T10:00:00.000Z',
+        'detailed_merge_status': 'unblocked',
+      };
+
+      final merged = GitlabMergeRequestRepository.mergeScoped({
+        MrScope.assignedToYou: [raw(1, 'acme/app')],
+        MrScope.reviewRequested: [raw(1, 'acme/app'), raw(2, 'acme/lib')],
+        MrScope.createdByYou: [raw(2, 'acme/lib')],
+      });
+
+      expect(merged.length, 2);
+      final first = merged.firstWhere((m) => m.iid == 1);
+      expect(first.scopes, {MrScope.assignedToYou, MrScope.reviewRequested});
+      final second = merged.firstWhere((m) => m.iid == 2);
+      expect(second.scopes, {MrScope.reviewRequested, MrScope.createdByYou});
+    });
+  });
+
   group('query param mapping', () {
     test('mapScope', () {
       expect(
@@ -96,30 +150,11 @@ void main() {
       );
       expect(
         GitlabMergeRequestRepository.mapScope(MrScope.reviewRequested),
-        'review_requested',
+        'all',
       );
       expect(
         GitlabMergeRequestRepository.mapScope(MrScope.createdByYou),
         'created_by_me',
-      );
-    });
-
-    test('mapState', () {
-      expect(
-        GitlabMergeRequestRepository.mapState(MrStatus.opened),
-        'opened',
-      );
-      expect(GitlabMergeRequestRepository.mapState(MrStatus.all), 'all');
-    });
-
-    test('mapSort', () {
-      expect(
-        GitlabMergeRequestRepository.mapSort(MrSort.updated),
-        'updated_at',
-      );
-      expect(
-        GitlabMergeRequestRepository.mapSort(MrSort.created),
-        'created_at',
       );
     });
   });

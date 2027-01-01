@@ -10,18 +10,8 @@ class DashboardTab {
   final String? count;
 }
 
-/// The 22px screen title used by the dashboard app bars (`Home`, `Projects`).
-TextStyle dashboardTitleStyle(BuildContext context) {
-  final theme = Theme.of(context);
-  return theme.textTheme.titleLarge!.copyWith(
-    fontSize: 22,
-    height: 28 / 22,
-    letterSpacing: -0.3,
-    color: theme.colorScheme.onSurface,
-  );
-}
-
-/// Horizontally scrollable tab strip with a 2px active indicator.
+// Replaces the DashboardTabs class in dashboard_chrome.dart.
+// Needs the imports for material_ui and forkd_theme.dart (Gap).
 class DashboardTabs extends StatelessWidget {
   const DashboardTabs({
     required this.tabs,
@@ -36,24 +26,32 @@ class DashboardTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: scheme.outline)),
-      ),
+    return Align(
+      alignment: Alignment.centerLeft,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+        padding: const EdgeInsets.symmetric(horizontal: Gap.l),
         child: Row(
+          spacing: Gap.s,
           children: [
-            for (var i = 0; i < tabs.length; i++) ...[
-              if (i > 0) const SizedBox(width: Space.lg),
-              _TabItem(
-                tab: tabs[i],
+            for (final (i, tab) in tabs.indexed)
+              ChoiceChip(
+                showCheckmark: false,
+                label: Text.rich(
+                  TextSpan(
+                    text: tab.label,
+                    children: [
+                      if (tab.count != null)
+                        TextSpan(
+                          text: '  ${tab.count}',
+                          style: const TextStyle(fontWeight: FontWeight.w400),
+                        ),
+                    ],
+                  ),
+                ),
                 selected: i == selectedIndex,
-                onTap: () => onChanged(i),
+                onSelected: (_) => onChanged(i),
               ),
-            ],
           ],
         ),
       ),
@@ -61,128 +59,99 @@ class DashboardTabs extends StatelessWidget {
   }
 }
 
-class _TabItem extends StatelessWidget {
-  const _TabItem({
-    required this.tab,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final DashboardTab tab;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final labelColor = selected ? scheme.onSurface : scheme.onSurfaceVariant;
-
-    final labelStyle = theme.textTheme.bodyMedium!.copyWith(
-      fontSize: 14,
-      height: 20 / 14,
-      fontWeight: FontWeight.w500,
-      color: labelColor,
-    );
-    final countStyle = theme.textTheme.labelSmall!.copyWith(
-      fontWeight: FontWeight.w500,
-      height: 14 / 11,
-      letterSpacing: 0,
-      color: selected ? scheme.primary : scheme.onSurfaceVariant,
-    );
-
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.only(top: Space.sm),
-        // 2px active indicator drawn as a bottom border, so the tab sizes to
-        // its content (a stretched Column would need a bounded width).
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              width: 2,
-              color: selected ? scheme.primary : Colors.transparent,
-            ),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: Space.sm),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(tab.label, style: labelStyle),
-              if (tab.count != null) ...[
-                const SizedBox(width: Space.xs),
-                Container(
-                  height: 16,
-                  constraints: const BoxConstraints(minWidth: 18),
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? scheme.primaryContainer
-                        : scheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(Radii.pill),
-                  ),
-                  child: Text(tab.count!, style: countStyle),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
+// Replaces the DashboardFilterBar class in dashboard_chrome.dart.
+// Needs material_ui, material_symbols_icons and forkd_theme.dart (Gap).
 class DashboardFilterBar extends StatelessWidget {
   const DashboardFilterBar({
     required this.filterLabel,
     required this.sortLabel,
     this.onFilterTap,
+    this.onSortTap,
     super.key,
   });
 
   final String filterLabel;
   final String sortLabel;
   final VoidCallback? onFilterTap;
+  final VoidCallback? onSortTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final small = theme.textTheme.bodySmall!.copyWith(height: 16 / 12);
 
-    return Container(
-      height: 40,
+    // Material rather than a colored Container, so tap ripples stay visible.
+    return Material(
       color: scheme.surfaceContainerLow,
-      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          InkWell(
-            onTap: onFilterTap,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  filterLabel,
-                  style: small.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: scheme.onSurface,
-                  ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Row(
+          children: [
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: _BarAction(
+                  icon: Symbols.filter_list,
+                  label: filterLabel,
+                  style: theme.textTheme.labelMedium!,
+                  onTap: onFilterTap,
                 ),
-                const SizedBox(width: Space.xs),
-                Icon(
-                  Symbols.keyboard_arrow_down,
-                  size: 14,
-                  color: scheme.onSurface,
-                ),
-              ],
+              ),
             ),
-          ),
-          Text(sortLabel, style: small),
-        ],
+            _BarAction(
+              icon: Symbols.swap_vert,
+              label: sortLabel,
+              style: theme.textTheme.bodySmall!.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+              onTap: onSortTap,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Icon and label. Shows a chevron only when it can be tapped.
+class _BarAction extends StatelessWidget {
+  const _BarAction({
+    required this.icon,
+    required this.label,
+    required this.style,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final TextStyle style;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.s),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18, color: style.color),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: style,
+              ),
+            ),
+            if (onTap != null) ...[
+              const SizedBox(width: 4),
+              Icon(Symbols.keyboard_arrow_down, size: 16, color: style.color),
+            ],
+          ],
+        ),
       ),
     );
   }

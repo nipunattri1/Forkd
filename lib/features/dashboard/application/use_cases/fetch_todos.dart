@@ -1,5 +1,5 @@
-import 'package:forkd/features/dashboard/domain/entities/todo_entity.dart';
 import 'package:forkd/features/dashboard/domain/repositories/todo_repository.dart';
+import 'package:forkd/features/todos/domain/entities/todo_entity.dart';
 
 /// Loads the pending to-dos shown on the dashboard's To-Do tab.
 class FetchTodos {

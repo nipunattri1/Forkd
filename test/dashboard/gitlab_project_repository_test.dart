@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forkd/features/dashboard/data/platforms/gitlab/gitlab_project_repository.dart';
+import 'package:forkd/features/projects/data/platforms/gitlab/gitlab_project_repository.dart';
 
-import 'package:forkd/features/dashboard/domain/value_objects/project_tab.dart';
-import 'package:forkd/features/dashboard/presentation/mappers/project_presenter.dart';
+import 'package:forkd/features/projects/domain/value_objects/project_tab.dart';
+import 'package:forkd/features/projects/presentation/mappers/project_presenter.dart';
 
 void main() {
   group('GitlabProjectRepository.fromMap', () {
@@ -57,14 +57,12 @@ void main() {
 
   group('GitlabProjectRepository.mapTab', () {
     test('selects starred, membership or every project', () {
-      expect(
-        GitlabProjectRepository.mapTab(ProjectTab.starred),
-        {'starred': true},
-      );
-      expect(
-        GitlabProjectRepository.mapTab(ProjectTab.yours),
-        {'membership': true},
-      );
+      expect(GitlabProjectRepository.mapTab(ProjectTab.starred), {
+        'starred': true,
+      });
+      expect(GitlabProjectRepository.mapTab(ProjectTab.yours), {
+        'membership': true,
+      });
       expect(GitlabProjectRepository.mapTab(ProjectTab.explore), isEmpty);
     });
   });

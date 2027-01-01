@@ -1,4 +1,4 @@
-import 'package:forkd/features/dashboard/domain/entities/todo_entity.dart';
+import 'package:forkd/features/todos/domain/entities/todo_entity.dart';
 
 abstract interface class TodoRepository {
   /// Pending todos for the current account. Throws on failure; the bloc turns

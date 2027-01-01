@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:forkd/core/networking/networking_helpers.dart';
 import 'package:forkd/dependency_injection.dart';
 import 'package:forkd/features/auth/data/datasource/forkd_accounts.dart';
+import 'package:forkd/features/auth/domain/entities/account_entity.dart';
 import 'package:forkd/features/dashboard/domain/entities/merge_request_entity.dart';
 import 'package:forkd/features/dashboard/domain/repositories/merge_request_repository.dart';
 import 'package:forkd/features/dashboard/domain/value_objects/merge_request_filter.dart';
@@ -28,35 +29,59 @@ class GitlabMergeRequestRepository implements MergeRequestRepository {
   static const _basePath = '/api/v4';
 
   @override
-  Future<List<MergeRequestEntity>> fetch(MergeRequestFilter filter) async {
+  Future<List<MergeRequestEntity>> fetch() async {
     final account = await accountsService.getActiveAccount;
-    if (account == null) {
-      throw Exception(
-        'No active GitLab account. Add an account first.',
-      );
+    if (account is! GitlabAccountEntity) {
+      throw Exception('No active GitLab account. Add an account first.');
     }
 
     NetworkingHelpers.configureDio(domain: account.domain);
     _logger?.d('Fetching merge requests from ${account.domain}');
 
-    final items = await NetworkingHelpers.getAllPages(
-      _client,
-      '$_basePath/merge_requests',
-      {
-        'scope': mapScope(filter.scope),
-        'state': mapState(filter.status),
-        'order_by': mapSort(filter.sort),
-        'sort': 'desc',
-      },
-    );
+    final byScope = <MrScope, List<Map<String, dynamic>>>{};
+    for (final scope in MrScope.values) {
+      byScope[scope] = await NetworkingHelpers.getAllPages(
+        _client,
+        '$_basePath/merge_requests',
+        {
+          'scope': mapScope(scope),
+          'state': 'all',
+          // GitLab has no review_requested MR scope; query by reviewer.
+          if (scope == MrScope.reviewRequested) 'reviewer_id': account.gitlabId,
+        },
+      );
+    }
+    return mergeScoped(byScope);
+  }
 
-    return items.map(fromMap).toList();
+  /// Merges per-scope API results, keeping one entity per MR with every
+  /// scope it matched.
+  static List<MergeRequestEntity> mergeScoped(
+    Map<MrScope, List<Map<String, dynamic>>> byScope,
+  ) {
+    final rawByKey = <String, Map<String, dynamic>>{};
+    final scopesByKey = <String, Set<MrScope>>{};
+    for (final MapEntry(key: scope, value: raws) in byScope.entries) {
+      for (final raw in raws) {
+        final entity = fromMap(raw);
+        final key = '${entity.projectPath}!${entity.iid}';
+        rawByKey[key] = raw;
+        scopesByKey.putIfAbsent(key, () => {}).add(scope);
+      }
+    }
+    return [
+      for (final MapEntry(:key, :value) in rawByKey.entries)
+        fromMap(value, scopes: scopesByKey[key]!),
+    ];
   }
 
   /// Maps a single GitLab merge request JSON object to a domain entity.
   ///
   /// Public so the mapping can be tested without Dio/DI.
-  static MergeRequestEntity fromMap(Map<String, dynamic> item) {
+  static MergeRequestEntity fromMap(
+    Map<String, dynamic> item, {
+    Set<MrScope> scopes = const {},
+  }) {
     final labels = <MrLabelEntity>[];
     final rawLabels = item['labels'];
     if (rawLabels is List) {
@@ -71,16 +96,24 @@ class GitlabMergeRequestRepository implements MergeRequestRepository {
     }
 
     final project = item['project'];
-    final projectPath = (project is Map<String, dynamic>
-        ? (project['path_with_namespace'] ??
-            project['name'] ??
-            'project_${item['project_id'] ?? item['id']}')
-        : 'project_${item['project_id'] ?? item['id']}') as String;
+    final projectPath =
+        (project is Map<String, dynamic>
+                ? (project['path_with_namespace'] ??
+                      project['name'] ??
+                      'project_${item['project_id'] ?? item['id']}')
+                : 'project_${item['project_id'] ?? item['id']}')
+            as String;
 
+    final updatedAt = DateTime.parse(item['updated_at'] as String);
     return MergeRequestEntity(
       projectPath: projectPath,
       iid: (item['iid'] as num).toInt(),
-      updatedAt: DateTime.parse(item['updated_at'] as String),
+      updatedAt: updatedAt,
+      createdAt: DateTime.parse(
+        item['created_at'] as String? ?? item['updated_at'] as String,
+      ),
+      state: parseState(item['state']),
+      scopes: scopes,
       title: item['title'] as String? ?? '',
       sourceBranch: item['source_branch'] as String? ?? '',
       targetBranch: item['target_branch'] as String? ?? '',
@@ -91,32 +124,26 @@ class GitlabMergeRequestRepository implements MergeRequestRepository {
   }
 
   static String mapScope(MrScope scope) => switch (scope) {
-        MrScope.assignedToYou => 'assigned_to_me',
-        MrScope.reviewRequested => 'review_requested',
-        MrScope.createdByYou => 'created_by_me',
-      };
+    MrScope.assignedToYou => 'assigned_to_me',
+    MrScope.reviewRequested => 'all',
+    MrScope.createdByYou => 'created_by_me',
+  };
 
-  static String mapState(MrStatus status) => switch (status) {
-        MrStatus.opened => 'opened',
-        MrStatus.closed => 'closed',
-        MrStatus.merged => 'merged',
-        MrStatus.all => 'all',
-      };
-
-  static String mapSort(MrSort sort) => switch (sort) {
-        MrSort.updated => 'updated_at',
-        MrSort.created => 'created_at',
-      };
+  static MrStatus parseState(Object? raw) => switch (raw) {
+    'merged' => MrStatus.merged,
+    'closed' => MrStatus.closed,
+    _ => MrStatus.opened,
+  };
 
   static PipelineStatus _mapPipeline(Object? status) {
     final s = (status ?? '').toString().toLowerCase();
     return switch (s) {
       'unblocked' || 'ready' => PipelineStatus.success,
       'blocked' ||
-          'cannot_be_merged' ||
-          'cannot_be_merged_will_be_blocked' ||
-          'marked_as_blocked' ||
-          'cannot_be_merged_without_ci' => PipelineStatus.failed,
+      'cannot_be_merged' ||
+      'cannot_be_merged_will_be_blocked' ||
+      'marked_as_blocked' ||
+      'cannot_be_merged_without_ci' => PipelineStatus.failed,
       'manual' => PipelineStatus.manual,
       _ => PipelineStatus.running,
     };

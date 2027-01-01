@@ -1,3 +1,4 @@
+import 'package:forkd/features/dashboard/domain/value_objects/merge_request_filter.dart';
 import 'package:meta/meta.dart';
 
 enum PipelineStatus { success, running, failed, manual }
@@ -26,12 +27,18 @@ class MergeRequestEntity {
     required this.targetBranch,
     required this.pipeline,
     required this.comments,
+    this.createdAt,
+    this.state = MrStatus.opened,
+    this.scopes = const {},
     this.labels = const [],
   });
 
   final String projectPath;
   final int iid;
   final DateTime updatedAt;
+  final DateTime? createdAt;
+  final MrStatus state;
+  final Set<MrScope> scopes;
   final String title;
   final String sourceBranch;
   final String targetBranch;

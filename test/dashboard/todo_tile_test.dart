@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
-import 'package:forkd/features/dashboard/domain/entities/todo_entity.dart';
-import 'package:forkd/features/dashboard/presentation/widgets/todo_tile.dart';
+import 'package:forkd/features/todos/domain/entities/todo_entity.dart';
+import 'package:forkd/features/todos/presentation/widgets/todo_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

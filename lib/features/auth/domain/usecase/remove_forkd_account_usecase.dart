@@ -6,7 +6,7 @@ class RemoveForkdAccountUseCase {
   const RemoveForkdAccountUseCase({required this.forkdAuthRepo});
   final ForkdAuthRepo forkdAuthRepo;
 
-  Future<Either<Exception, void>> call(AccountEntity account) async {
+  Future<Either<Exception, void>> call(AccountEntity account) {
     return forkdAuthRepo.removeAccount(account);
   }
 }

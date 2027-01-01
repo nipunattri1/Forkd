@@ -1,5 +1,3 @@
-import 'package:meta/meta.dart';
-
 enum MrScope {
   assignedToYou('Assigned to you'),
   reviewRequested('Review requested'),
@@ -25,40 +23,4 @@ enum MrSort {
 
   const MrSort(this.label);
   final String label;
-}
-
-@immutable
-class MergeRequestFilter {
-  const MergeRequestFilter({
-    this.scope = MrScope.assignedToYou,
-    this.status = MrStatus.opened,
-    this.sort = MrSort.updated,
-  });
-
-  final MrScope scope;
-  final MrStatus status;
-  final MrSort sort;
-
-  /// e.g. `Assigned to you · Open`
-  String get summary => '${scope.label} · ${status.label}';
-
-  MergeRequestFilter copyWith({
-    MrScope? scope,
-    MrStatus? status,
-    MrSort? sort,
-  }) => MergeRequestFilter(
-    scope: scope ?? this.scope,
-    status: status ?? this.status,
-    sort: sort ?? this.sort,
-  );
-
-  @override
-  bool operator ==(Object other) =>
-      other is MergeRequestFilter &&
-      other.scope == scope &&
-      other.status == status &&
-      other.sort == sort;
-
-  @override
-  int get hashCode => Object.hash(scope, status, sort);
 }
