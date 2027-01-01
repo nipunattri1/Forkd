@@ -15,6 +15,7 @@ import 'package:forkd/features/auth/domain/usecase/hydrate_auth_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/is_logged_in_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/remove_forkd_account_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/set_active_forkd_account_usecase.dart';
+import 'package:forkd/features/auth/domain/usecase/sign_out_usecase.dart';
 import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:forkd/features/dashboard/application/use_cases/fetch_merge_requests.dart';
 import 'package:forkd/features/dashboard/application/use_cases/fetch_todos.dart';
@@ -59,6 +60,7 @@ void _configureBlocs() {
         // addGithubAccountUseCase: di(),
         addGitlabOAuthAccountUseCase: di(),
         removeForkdAccountUseCase: di(),
+        signOutUseCase: di(),
         hydrateAuthUseCase: di(),
         setActiveForkdAccountUsecase: di(),
         addGitlabTokenAccountUsecase: di(),
@@ -99,6 +101,9 @@ void _configureUseCases() {
     )
     ..registerLazySingleton(
       () => RemoveForkdAccountUseCase(forkdAuthRepo: di<ForkdAuthRepo>()),
+    )
+    ..registerLazySingleton(
+      () => SignOutUseCase(forkdAuthRepo: di<ForkdAuthRepo>()),
     )
     ..registerLazySingleton(
       () => HydrateAuthUseCase(forkdAuthRepo: di<ForkdAuthRepo>()),

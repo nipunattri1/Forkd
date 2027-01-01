@@ -9,6 +9,7 @@ abstract class ForkdAuthRepo {
   );
   Future<Either<Exception, void>> setActiveAccount(AccountEntity account);
   Future<Either<Exception, void>> removeAccount(AccountEntity account);
+  Future<Either<Exception, void>> signOut();
   // Future<Either<Exception, void>> removeToken(String tokenHash);
   // Future<Either<Exception, String>> addToken(String token);
   // Future<Either<Exception, String>> getToken(String tokenHash);

@@ -12,6 +12,7 @@ import 'package:forkd/features/auth/domain/usecase/add_gitlab_token_account_usec
 import 'package:forkd/features/auth/domain/usecase/hydrate_auth_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/remove_forkd_account_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/set_active_forkd_account_usecase.dart';
+import 'package:forkd/features/auth/domain/usecase/sign_out_usecase.dart';
 import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:forkd/features/auth/presentation/screens/you_screen.dart';
 import 'package:fpdart/fpdart.dart';
@@ -28,7 +29,11 @@ class _FakeAuthRepo implements ForkdAuthRepo {
   Future<Either<Exception, void>> addAccount(
     AccountEntity account,
     TokenModel token,
-  ) async => right(null);
+  ) async {
+    accounts.add(account);
+    active ??= account;
+    return right(null);
+  }
 
   @override
   Future<AccountEntity?> get getActiveAccount async => active;
@@ -37,12 +42,19 @@ class _FakeAuthRepo implements ForkdAuthRepo {
   Future<List<AccountEntity>> get getallAccounts async => accounts;
 
   @override
-  Future<bool> get isLoggedIn async => accounts.isNotEmpty;
+  Future<bool> get isLoggedIn async => active != null;
 
   @override
   Future<Either<Exception, void>> removeAccount(AccountEntity account) async {
+    final wasActive = active?.tokenHash == account.tokenHash;
     accounts.removeWhere((item) => item.tokenHash == account.tokenHash);
-    if (active?.tokenHash == account.tokenHash) active = null;
+    if (wasActive) active = accounts.isEmpty ? null : accounts.first;
+    return right(null);
+  }
+
+  @override
+  Future<Either<Exception, void>> signOut() async {
+    active = null;
     return right(null);
   }
 
@@ -96,6 +108,7 @@ AuthBloc _bloc(_FakeAuthRepo repo) {
       forkdAuthRepo: repo,
     ),
     removeForkdAccountUseCase: RemoveForkdAccountUseCase(forkdAuthRepo: repo),
+    signOutUseCase: SignOutUseCase(forkdAuthRepo: repo),
     hydrateAuthUseCase: HydrateAuthUseCase(forkdAuthRepo: repo),
     setActiveForkdAccountUsecase: SetActiveForkdAccountUsecase(
       forkdAuthRepo: repo,
@@ -123,9 +136,9 @@ void main() {
     AuthBloc bloc,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(
-        theme: ForkdTheme.dark,
-        home: BlocProvider.value(value: bloc, child: const YouScreen()),
+      BlocProvider.value(
+        value: bloc,
+        child: MaterialApp(theme: ForkdTheme.dark, home: const YouScreen()),
       ),
     );
     bloc.add(const AuthEvent.hydrate());
@@ -162,6 +175,65 @@ void main() {
 
     expect(repo.active?.tokenHash, 'sam.rivera');
     expect(find.text('Sam Rivera'), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('opens the add-account sheet', (tester) async {
+    final repo = _FakeAuthRepo([priya, sam], priya);
+    final bloc = _bloc(repo);
+    addTearDown(bloc.close);
+
+    await pumpYou(tester, repo, bloc);
+    await tester.tap(find.text('Add account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Gitlab'), findsOneWidget);
+
+    await tester.tap(find.text('Gitlab'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add token'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('signs out after confirmation while keeping saved accounts', (
+    tester,
+  ) async {
+    final repo = _FakeAuthRepo([priya, sam], priya);
+    final bloc = _bloc(repo);
+    addTearDown(bloc.close);
+
+    await pumpYou(tester, repo, bloc);
+    await tester.tap(find.text('Sign out'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign out?'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
+    await tester.pumpAndSettle();
+
+    expect(repo.active, isNull);
+    expect(repo.accounts.map((a) => a.tokenHash), ['priya.nair', 'sam.rivera']);
+    expect(find.text('Active'), findsNothing);
+    expect(find.text('Priya Nair'), findsOneWidget);
+    expect(find.text('Sign out'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('removing the last account clears the active account', (
+    tester,
+  ) async {
+    final repo = _FakeAuthRepo([priya], priya);
+    final bloc = _bloc(repo);
+    addTearDown(bloc.close);
+
+    await pumpYou(tester, repo, bloc);
+    await tester.tap(find.byTooltip('Remove Priya Nair'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+    await tester.pumpAndSettle();
+
+    expect(repo.accounts, isEmpty);
+    expect(repo.active, isNull);
+    expect(find.text('No accounts yet'), findsOneWidget);
+    expect(find.text('Priya Nair'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

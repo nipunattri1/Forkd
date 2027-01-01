@@ -39,4 +39,7 @@ class ForkdAuthRepoImp implements ForkdAuthRepo {
   @override
   Future<Either<Exception, void>> setActiveAccount(AccountEntity account) =>
       accountsDataSource.setActiveAccount(account);
+
+  @override
+  Future<Either<Exception, void>> signOut() => accountsDataSource.signOut();
 }

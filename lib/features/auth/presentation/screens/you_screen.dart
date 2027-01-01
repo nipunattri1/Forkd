@@ -1,8 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/theme/forkd_theme.dart';
 import 'package:forkd/core/widgets/forkd_scaffold.dart';
+import 'package:forkd/core/widgets/liquid_swipe.dart';
 import 'package:forkd/features/auth/domain/entities/account_entity.dart';
 import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:forkd/features/auth/presentation/widgets/add_account_sheet.dart';
 import 'package:forkd/features/dashboard/presentation/widgets/dashboard_states.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,6 +65,16 @@ class YouScreen extends StatelessWidget {
                   ),
                   const Divider(),
                 ],
+                ListTile(
+                  leading: const Icon(Symbols.add),
+                  title: const Text('Add account'),
+                  onTap: () => showAddAccountSheet(context),
+                ),
+                const Divider(),
+                if (active != null) ...[
+                  _SignOutTile(account: active),
+                  const Divider(),
+                ],
               ],
             );
           },
@@ -89,7 +101,7 @@ class _ProfileHeader extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _AccountAvatar(account: account, size: 56),
+          AccountAvatar(account: account, size: 56),
           const SizedBox(width: Gap.s),
           Expanded(
             child: Column(
@@ -136,54 +148,65 @@ class _AccountRow extends StatelessWidget {
           : () => context.read<AuthBloc>().add(
               AuthEvent.setActiveAccount(account),
             ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.s),
-        child: Row(
-          children: [
-            _AccountAvatar(account: account, size: 36),
-            const SizedBox(width: Gap.s),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _displayName(account),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyLarge!.copyWith(
-                      fontWeight: FontWeight.w500,
+      child: LiquidSwipe(
+        onComplete: () => _confirmRemove(context, account),
+        color: ForkdColors.coral,
+        icon: Symbols.delete,
+        builder: (context, void Function() complete) => Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Gap.l,
+            vertical: Gap.s,
+          ),
+          child: Row(
+            children: [
+              AccountAvatar(account: account, size: 36),
+              const SizedBox(width: Gap.s),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _displayName(account),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyLarge!.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '@${_handle(account)} · ${account.domain}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: meta,
+                    ),
+                  ],
+                ),
+              ),
+              if (isActive)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    'Active',
+                    style: theme.textTheme.labelSmall!.copyWith(
+                      color: theme.colorScheme.onPrimaryContainer,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '@${_handle(account)} · ${account.domain}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: meta,
-                  ),
-                ],
-              ),
-            ),
-            if (isActive)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(
-                  'Active',
-                  style: theme.textTheme.labelSmall!.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                  ),
-                ),
+              IconButton(
+                tooltip: 'Remove ${_displayName(account)}',
+                onPressed: () => _confirmRemove(context, account),
+                icon: const Icon(Symbols.delete),
               ),
-            IconButton(
-              tooltip: 'Remove ${_displayName(account)}',
-              onPressed: () => _confirmRemove(context, account),
-              icon: const Icon(Symbols.delete),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -220,8 +243,51 @@ class _AccountRow extends StatelessWidget {
   }
 }
 
-class _AccountAvatar extends StatelessWidget {
-  const _AccountAvatar({required this.account, required this.size});
+class _SignOutTile extends StatelessWidget {
+  const _SignOutTile({required this.account});
+
+  final AccountEntity account;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: const Icon(Symbols.logout),
+      title: const Text('Sign out'),
+      onTap: () => _confirmSignOut(context),
+    );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final authBloc = context.read<AuthBloc>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Sign out?'),
+        content: Text(
+          'Sign out of ${_displayName(account)}? The account and its token '
+          'stay saved on this device so you can switch back without signing '
+          'in again.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Sign out'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed ?? false) {
+      authBloc.add(const AuthEvent.signOut());
+    }
+  }
+}
+
+class AccountAvatar extends StatelessWidget {
+  const AccountAvatar({super.key, required this.account, required this.size});
 
   final AccountEntity account;
   final double size;
