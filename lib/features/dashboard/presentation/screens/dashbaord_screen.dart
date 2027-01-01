@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forkd/core/widgets/forkd_scaffold.dart';
 import 'package:forkd/dependency_injection.dart';
+import 'package:forkd/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:forkd/features/auth/presentation/screens/you_screen.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/bloc/merge_requests_bloc.dart';
 import 'package:forkd/features/dashboard/presentation/screens/home_screen.dart';
@@ -30,35 +32,50 @@ class _DashboardScreenState extends State<DashboardScreen> {
       const HomeScreen(),
       const ProjectsScreen(),
       const _ComingSoon('Explore'),
-      const _ComingSoon('You'),
+      const YouScreen(),
     ];
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<DashboardBloc>(create: (context) => di()),
-        BlocProvider<MergeRequestsBloc>(
-          create: (context) => di()..add(const MergeRequestsEvent.started()),
-        ),
-        BlocProvider<TodosBloc>(
-          create: (context) => di()..add(const TodosEvent.started()),
-        ),
-        BlocProvider<ProjectsBloc>(
-          create: (context) => di()..add(const ProjectsEvent.started()),
-        ),
-        BlocProvider<PipelinesBloc>(
-          create: (context) => di()..add(const PipelinesEvent.started()),
-        ),
-      ],
-      child: ForkdScaffold(
-        bottomNavigationbar: _BottomBar(
-          currentIndex: _currentIndex,
-          onTap: (i) => setState(() => _currentIndex = i),
-        ),
-        body: IndexedStack(index: _currentIndex, children: _screens),
-      ),
+    return BlocBuilder<AuthBloc, AuthState>(
+      bloc: di<AuthBloc>(),
+      buildWhen: (previous, current) =>
+          current.maybeMap(data: (_) => true, orElse: () => false),
+      builder: (context, state) {
+        final activeAccountKey = state.maybeMap(
+          data: (data) => data.activeAccount?.tokenHash,
+          orElse: () => null,
+        );
+        return KeyedSubtree(
+          key: ValueKey(activeAccountKey),
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<DashboardBloc>(create: (context) => di()),
+              BlocProvider<MergeRequestsBloc>(
+                create: (context) =>
+                    di()..add(const MergeRequestsEvent.started()),
+              ),
+              BlocProvider<TodosBloc>(
+                create: (context) => di()..add(const TodosEvent.started()),
+              ),
+              BlocProvider<ProjectsBloc>(
+                create: (context) => di()..add(const ProjectsEvent.started()),
+              ),
+              BlocProvider<PipelinesBloc>(
+                create: (context) => di()..add(const PipelinesEvent.started()),
+              ),
+            ],
+            child: ForkdScaffold(
+              bottomNavigationbar: _BottomBar(
+                currentIndex: _currentIndex,
+                onTap: (i) => setState(() => _currentIndex = i),
+              ),
+              body: IndexedStack(index: _currentIndex, children: _screens),
+            ),
+          ),
+        );
+      },
     );
   }
 }

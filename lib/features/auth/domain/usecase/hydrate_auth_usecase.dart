@@ -17,12 +17,7 @@ class HydrateAuthUseCase {
 
   Future<HydrateAuthResult> call() async {
     final accounts = await forkdAuthRepo.getallAccounts;
-    var active = await forkdAuthRepo.getActiveAccount;
-
-    if (active == null && accounts.isNotEmpty) {
-      await forkdAuthRepo.setActiveAccount(accounts[0]);
-      active = accounts[0];
-    }
+    final active = await forkdAuthRepo.getActiveAccount;
 
     return HydrateAuthResult(accounts: accounts, activeAccount: active);
   }

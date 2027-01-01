@@ -73,9 +73,10 @@ class ForkdAccountsDataSource {
       await _saveAccountsList(accounts);
       _inMemoryAccounts = accounts;
 
-      if (accounts.length == 1) {
+      final activeAccount = await getActiveAccount;
+      if (activeAccount == null) {
         _logger.i(
-          'First application account detected. Auto-promoting to primary active profile.',
+          'No active account detected. Auto-promoting the added account.',
         );
         await _saveActiveAccount(updatedAccount);
         _inMemoryActiveAccount = updatedAccount;
@@ -115,6 +116,18 @@ class ForkdAccountsDataSource {
       return Either.left(
         Exception('Account not found in local storage. Add it first.'),
       );
+    }
+    return Either.right(null);
+  }
+
+  Future<Either<Exception, void>> signOut() async {
+    _logger.i('Clearing active account for sign out.');
+    try {
+      await _saveActiveAccount(null);
+      _inMemoryActiveAccount = null;
+    } on Exception catch (e) {
+      _logger.e('Failed to clear active account during sign out: $e');
+      return Either.left(e);
     }
     return Either.right(null);
   }
@@ -187,8 +200,8 @@ class ForkdAccountsDataSource {
   }
 
   Future<bool> get isLoggedIn async {
-    final list = await getallAccounts;
-    final logStatus = list.isNotEmpty;
+    final activeAccount = await getActiveAccount;
+    final logStatus = activeAccount != null;
     _logger.t(
       'Login state sanity valuation executed. Result status: $logStatus',
     );
@@ -213,12 +226,19 @@ class ForkdAccountsDataSource {
       );
       await tokenService.removeToken(account.tokenHash);
 
-      if (activeAccount == account) {
+      if (activeAccount?.tokenHash == account.tokenHash) {
         _logger.w(
-          'The removed identity was the active primary context. Wiping operational references.',
+          'The removed identity was the active primary context. Selecting a replacement if available.',
         );
-        await _saveActiveAccount(null);
-        _inMemoryActiveAccount = null;
+        if (accounts.isNotEmpty) {
+          final nextActive = accounts.first;
+          await _saveActiveAccount(nextActive);
+          _inMemoryActiveAccount = nextActive;
+          NetworkingHelpers.configureDio(domain: nextActive.domain);
+        } else {
+          await _saveActiveAccount(null);
+          _inMemoryActiveAccount = null;
+        }
       }
     } on Exception catch (e) {
       _logger.e(

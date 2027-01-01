@@ -11,6 +11,7 @@ import 'package:forkd/features/auth/domain/usecase/add_gitlab_token_account_usec
 import 'package:forkd/features/auth/domain/usecase/hydrate_auth_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/remove_forkd_account_usecase.dart';
 import 'package:forkd/features/auth/domain/usecase/set_active_forkd_account_usecase.dart';
+import 'package:forkd/features/auth/domain/usecase/sign_out_usecase.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:logger/logger.dart';
 
@@ -23,6 +24,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     // required this.addGithubAccountUseCase,
     required this.addGitlabOAuthAccountUseCase,
     required this.removeForkdAccountUseCase,
+    required this.signOutUseCase,
     required this.hydrateAuthUseCase,
     required this.setActiveForkdAccountUsecase,
     required this.addGitlabTokenAccountUsecase,
@@ -34,6 +36,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<_AddGitlabTokenAccountEvent>(_addTokenGitlab);
 
     on<_HydarateAuth>(_hydrateAuth);
+    on<_SignOutEvent>(_signOut);
     on<_RemoveForkdAccountEvent>(_removeForkdAccount);
     on<_SetActiveAccountEvent>(_setActiveAccount);
   }
@@ -43,6 +46,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AddGitlabOAuthAccountUseCase addGitlabOAuthAccountUseCase;
   final AddGitlabTokenAccountUsecase addGitlabTokenAccountUsecase;
   final RemoveForkdAccountUseCase removeForkdAccountUseCase;
+  final SignOutUseCase signOutUseCase;
   final HydrateAuthUseCase hydrateAuthUseCase;
   final SetActiveForkdAccountUsecase setActiveForkdAccountUsecase;
   final Logger logger;
@@ -56,17 +60,33 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(const AuthState.error(error: "GitHub login isn't supported yet"));
   }
 
+  Future<void> _signOut(_SignOutEvent event, Emitter<AuthState> emit) async {
+    emit(const AuthState.loading());
+    final res = await signOutUseCase.call();
+    await res.fold(
+      (_) async => emit(const AuthState.error(error: "Couldn't sign out")),
+      (_) async {
+        final result = await hydrateAuthUseCase.call();
+        emit(
+          AuthState.data(
+            accounts: result.accounts,
+            activeAccount: result.activeAccount,
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _removeForkdAccount(
     _RemoveForkdAccountEvent event,
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthState.loading());
     final res = await removeForkdAccountUseCase(event.account);
-    res.match(
-      (_) => emit(const AuthState.error(error: "Couldn't remove Account")),
-      (
-        _,
-      ) async {
+    await res.fold(
+      (_) async =>
+          emit(const AuthState.error(error: "Couldn't remove Account")),
+      (_) async {
         final result = await hydrateAuthUseCase.call();
 
         emit(
