@@ -12,6 +12,7 @@ class FilterToolbar extends StatelessWidget {
     required this.sortOptions,
     required this.sort,
     required this.onSort,
+    this.onFilterTap,
     super.key,
   });
 
@@ -21,6 +22,9 @@ class FilterToolbar extends StatelessWidget {
   final List<String> sortOptions;
   final String sort;
   final ValueChanged<String> onSort;
+
+  /// Replaces the built-in filter sheet when provided.
+  final VoidCallback? onFilterTap;
 
   void _openSheet(BuildContext context) {
     var draft = {...selected};
@@ -93,7 +97,7 @@ class FilterToolbar extends StatelessWidget {
           child: Row(
             children: [
               TextButton.icon(
-                onPressed: () => _openSheet(context),
+                onPressed: onFilterTap ?? () => _openSheet(context),
                 icon: Badge(
                   isLabelVisible: selected.isNotEmpty,
                   label: Text('${selected.length}'),

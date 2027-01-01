@@ -56,14 +56,14 @@ extension TodosEventPatterns on TodosEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Refreshed value)?  refreshed,TResult Function( _MarkedDone value)?  markedDone,TResult Function( _TypesChanged value)?  typesChanged,TResult Function( _SortChanged value)?  sortChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Refreshed value)?  refreshed,TResult Function( _MarkedDone value)?  markedDone,TResult Function( _FiltersChanged value)?  filtersChanged,TResult Function( _SortChanged value)?  sortChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case _Refreshed() when refreshed != null:
 return refreshed(_that);case _MarkedDone() when markedDone != null:
-return markedDone(_that);case _TypesChanged() when typesChanged != null:
-return typesChanged(_that);case _SortChanged() when sortChanged != null:
+return markedDone(_that);case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that);case _SortChanged() when sortChanged != null:
 return sortChanged(_that);case _:
   return orElse();
 
@@ -82,14 +82,14 @@ return sortChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Refreshed value)  refreshed,required TResult Function( _MarkedDone value)  markedDone,required TResult Function( _TypesChanged value)  typesChanged,required TResult Function( _SortChanged value)  sortChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Refreshed value)  refreshed,required TResult Function( _MarkedDone value)  markedDone,required TResult Function( _FiltersChanged value)  filtersChanged,required TResult Function( _SortChanged value)  sortChanged,}){
 final _that = this;
 switch (_that) {
 case _Started():
 return started(_that);case _Refreshed():
 return refreshed(_that);case _MarkedDone():
-return markedDone(_that);case _TypesChanged():
-return typesChanged(_that);case _SortChanged():
+return markedDone(_that);case _FiltersChanged():
+return filtersChanged(_that);case _SortChanged():
 return sortChanged(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -107,14 +107,14 @@ return sortChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Refreshed value)?  refreshed,TResult? Function( _MarkedDone value)?  markedDone,TResult? Function( _TypesChanged value)?  typesChanged,TResult? Function( _SortChanged value)?  sortChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Refreshed value)?  refreshed,TResult? Function( _MarkedDone value)?  markedDone,TResult? Function( _FiltersChanged value)?  filtersChanged,TResult? Function( _SortChanged value)?  sortChanged,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case _Refreshed() when refreshed != null:
 return refreshed(_that);case _MarkedDone() when markedDone != null:
-return markedDone(_that);case _TypesChanged() when typesChanged != null:
-return typesChanged(_that);case _SortChanged() when sortChanged != null:
+return markedDone(_that);case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that);case _SortChanged() when sortChanged != null:
 return sortChanged(_that);case _:
   return null;
 
@@ -132,13 +132,13 @@ return sortChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshed,TResult Function( int id)?  markedDone,TResult Function( Set<String> types)?  typesChanged,TResult Function( bool newestFirst)?  sortChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function()?  refreshed,TResult Function( int id)?  markedDone,TResult Function( TodoTargetType? targetType,  TodoAction? action)?  filtersChanged,TResult Function( bool newestFirst)?  sortChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _Refreshed() when refreshed != null:
 return refreshed();case _MarkedDone() when markedDone != null:
-return markedDone(_that.id);case _TypesChanged() when typesChanged != null:
-return typesChanged(_that.types);case _SortChanged() when sortChanged != null:
+return markedDone(_that.id);case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that.targetType,_that.action);case _SortChanged() when sortChanged != null:
 return sortChanged(_that.newestFirst);case _:
   return orElse();
 
@@ -157,13 +157,13 @@ return sortChanged(_that.newestFirst);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshed,required TResult Function( int id)  markedDone,required TResult Function( Set<String> types)  typesChanged,required TResult Function( bool newestFirst)  sortChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function()  refreshed,required TResult Function( int id)  markedDone,required TResult Function( TodoTargetType? targetType,  TodoAction? action)  filtersChanged,required TResult Function( bool newestFirst)  sortChanged,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _Refreshed():
 return refreshed();case _MarkedDone():
-return markedDone(_that.id);case _TypesChanged():
-return typesChanged(_that.types);case _SortChanged():
+return markedDone(_that.id);case _FiltersChanged():
+return filtersChanged(_that.targetType,_that.action);case _SortChanged():
 return sortChanged(_that.newestFirst);case _:
   throw StateError('Unexpected subclass');
 
@@ -181,13 +181,13 @@ return sortChanged(_that.newestFirst);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshed,TResult? Function( int id)?  markedDone,TResult? Function( Set<String> types)?  typesChanged,TResult? Function( bool newestFirst)?  sortChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function()?  refreshed,TResult? Function( int id)?  markedDone,TResult? Function( TodoTargetType? targetType,  TodoAction? action)?  filtersChanged,TResult? Function( bool newestFirst)?  sortChanged,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _Refreshed() when refreshed != null:
 return refreshed();case _MarkedDone() when markedDone != null:
-return markedDone(_that.id);case _TypesChanged() when typesChanged != null:
-return typesChanged(_that.types);case _SortChanged() when sortChanged != null:
+return markedDone(_that.id);case _FiltersChanged() when filtersChanged != null:
+return filtersChanged(_that.targetType,_that.action);case _SortChanged() when sortChanged != null:
 return sortChanged(_that.newestFirst);case _:
   return null;
 
@@ -331,51 +331,46 @@ as int,
 /// @nodoc
 
 
-class _TypesChanged implements TodosEvent {
-  const _TypesChanged( Set<String> types): _types = types;
+class _FiltersChanged implements TodosEvent {
+  const _FiltersChanged({this.targetType, this.action});
   
 
- final  Set<String> _types;
- Set<String> get types {
-  if (_types is EqualUnmodifiableSetView) return _types;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_types);
-}
-
+ final  TodoTargetType? targetType;
+ final  TodoAction? action;
 
 /// Create a copy of TodosEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$TypesChangedCopyWith<_TypesChanged> get copyWith => __$TypesChangedCopyWithImpl<_TypesChanged>(this, _$identity);
+_$FiltersChangedCopyWith<_FiltersChanged> get copyWith => __$FiltersChangedCopyWithImpl<_FiltersChanged>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TypesChanged&&const DeepCollectionEquality().equals(other.types, _types));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FiltersChanged&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.action, action) || other.action == action));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_types));
+    return Object.hash(runtimeType,targetType,action);
 }
 
 @override
 String toString() {
-    return 'TodosEvent.typesChanged(types: $types)';
+    return 'TodosEvent.filtersChanged(targetType: $targetType, action: $action)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$TypesChangedCopyWith<$Res> implements $TodosEventCopyWith<$Res> {
-  factory _$TypesChangedCopyWith(_TypesChanged value, $Res Function(_TypesChanged) _then) = __$TypesChangedCopyWithImpl;
+abstract mixin class _$FiltersChangedCopyWith<$Res> implements $TodosEventCopyWith<$Res> {
+  factory _$FiltersChangedCopyWith(_FiltersChanged value, $Res Function(_FiltersChanged) _then) = __$FiltersChangedCopyWithImpl;
 @useResult
 $Res call({
- Set<String> types
+ TodoTargetType? targetType, TodoAction? action
 });
 
 
@@ -383,19 +378,20 @@ $Res call({
 
 }
 /// @nodoc
-class __$TypesChangedCopyWithImpl<$Res>
-    implements _$TypesChangedCopyWith<$Res> {
-  __$TypesChangedCopyWithImpl(this._self, this._then);
+class __$FiltersChangedCopyWithImpl<$Res>
+    implements _$FiltersChangedCopyWith<$Res> {
+  __$FiltersChangedCopyWithImpl(this._self, this._then);
 
-  final _TypesChanged _self;
-  final $Res Function(_TypesChanged) _then;
+  final _FiltersChanged _self;
+  final $Res Function(_FiltersChanged) _then;
 
 /// Create a copy of TodosEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? types = null,}) {
-  return _then(_TypesChanged(
-null == types ? _self._types : types // ignore: cast_nullable_to_non_nullable
-as Set<String>,
+@pragma('vm:prefer-inline') $Res call({Object? targetType = freezed,Object? action = freezed,}) {
+  return _then(_FiltersChanged(
+targetType: freezed == targetType ? _self.targetType : targetType // ignore: cast_nullable_to_non_nullable
+as TodoTargetType?,action: freezed == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
+as TodoAction?,
   ));
 }
 
@@ -581,11 +577,11 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<TodoEntity> items,  Set<String> types,  bool newestFirst,  bool isRefreshing)?  data,TResult Function( Object err)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( TodoTargetType? targetType,  TodoAction? action)?  loading,TResult Function( List<TodoEntity> items,  TodoTargetType? targetType,  TodoAction? action,  bool newestFirst,  bool isRefreshing)?  data,TResult Function( Object err)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
-return loading();case _Data() when data != null:
-return data(_that.items,_that.types,_that.newestFirst,_that.isRefreshing);case _Error() when error != null:
+return loading(_that.targetType,_that.action);case _Data() when data != null:
+return data(_that.items,_that.targetType,_that.action,_that.newestFirst,_that.isRefreshing);case _Error() when error != null:
 return error(_that.err);case _:
   return orElse();
 
@@ -604,11 +600,11 @@ return error(_that.err);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<TodoEntity> items,  Set<String> types,  bool newestFirst,  bool isRefreshing)  data,required TResult Function( Object err)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( TodoTargetType? targetType,  TodoAction? action)  loading,required TResult Function( List<TodoEntity> items,  TodoTargetType? targetType,  TodoAction? action,  bool newestFirst,  bool isRefreshing)  data,required TResult Function( Object err)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
-return loading();case _Data():
-return data(_that.items,_that.types,_that.newestFirst,_that.isRefreshing);case _Error():
+return loading(_that.targetType,_that.action);case _Data():
+return data(_that.items,_that.targetType,_that.action,_that.newestFirst,_that.isRefreshing);case _Error():
 return error(_that.err);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -623,11 +619,11 @@ return error(_that.err);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<TodoEntity> items,  Set<String> types,  bool newestFirst,  bool isRefreshing)?  data,TResult? Function( Object err)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( TodoTargetType? targetType,  TodoAction? action)?  loading,TResult? Function( List<TodoEntity> items,  TodoTargetType? targetType,  TodoAction? action,  bool newestFirst,  bool isRefreshing)?  data,TResult? Function( Object err)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
-return loading();case _Data() when data != null:
-return data(_that.items,_that.types,_that.newestFirst,_that.isRefreshing);case _Error() when error != null:
+return loading(_that.targetType,_that.action);case _Data() when data != null:
+return data(_that.items,_that.targetType,_that.action,_that.newestFirst,_that.isRefreshing);case _Error() when error != null:
 return error(_that.err);case _:
   return null;
 
@@ -640,39 +636,77 @@ return error(_that.err);case _:
 
 
 class _Loading implements TodosState {
-  const _Loading();
+  const _Loading({this.targetType, this.action});
   
 
+ final  TodoTargetType? targetType;
+ final  TodoAction? action;
 
-
+/// Create a copy of TodosState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoadingCopyWith<_Loading> get copyWith => __$LoadingCopyWithImpl<_Loading>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.action, action) || other.action == action));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,targetType,action);
+}
 
 @override
 String toString() {
-    return 'TodosState.loading()';
+    return 'TodosState.loading(targetType: $targetType, action: $action)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$LoadingCopyWith<$Res> implements $TodosStateCopyWith<$Res> {
+  factory _$LoadingCopyWith(_Loading value, $Res Function(_Loading) _then) = __$LoadingCopyWithImpl;
+@useResult
+$Res call({
+ TodoTargetType? targetType, TodoAction? action
+});
 
 
+
+
+}
+/// @nodoc
+class __$LoadingCopyWithImpl<$Res>
+    implements _$LoadingCopyWith<$Res> {
+  __$LoadingCopyWithImpl(this._self, this._then);
+
+  final _Loading _self;
+  final $Res Function(_Loading) _then;
+
+/// Create a copy of TodosState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? targetType = freezed,Object? action = freezed,}) {
+  return _then(_Loading(
+targetType: freezed == targetType ? _self.targetType : targetType // ignore: cast_nullable_to_non_nullable
+as TodoTargetType?,action: freezed == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
+as TodoAction?,
+  ));
+}
+
+
+}
 
 /// @nodoc
 
 
 class _Data implements TodosState {
-  const _Data({required  List<TodoEntity> items,  Set<String> types = const <String>{}, this.newestFirst = true, this.isRefreshing = false}): _items = items,_types = types;
+  const _Data({required  List<TodoEntity> items, this.targetType, this.action, this.newestFirst = true, this.isRefreshing = false}): _items = items;
   
 
  final  List<TodoEntity> _items;
@@ -682,13 +716,8 @@ class _Data implements TodosState {
   return EqualUnmodifiableListView(_items);
 }
 
- final  Set<String> _types;
-@JsonKey() Set<String> get types {
-  if (_types is EqualUnmodifiableSetView) return _types;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_types);
-}
-
+ final  TodoTargetType? targetType;
+ final  TodoAction? action;
 @JsonKey() final  bool newestFirst;
 @JsonKey() final  bool isRefreshing;
 
@@ -702,18 +731,18 @@ _$DataCopyWith<_Data> get copyWith => __$DataCopyWithImpl<_Data>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Data&&const DeepCollectionEquality().equals(other.items, _items)&&const DeepCollectionEquality().equals(other.types, _types)&&(identical(other.newestFirst, newestFirst) || other.newestFirst == newestFirst)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Data&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.targetType, targetType) || other.targetType == targetType)&&(identical(other.action, action) || other.action == action)&&(identical(other.newestFirst, newestFirst) || other.newestFirst == newestFirst)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(_types),newestFirst,isRefreshing);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),targetType,action,newestFirst,isRefreshing);
 }
 
 @override
 String toString() {
-    return 'TodosState.data(items: $items, types: $types, newestFirst: $newestFirst, isRefreshing: $isRefreshing)';
+    return 'TodosState.data(items: $items, targetType: $targetType, action: $action, newestFirst: $newestFirst, isRefreshing: $isRefreshing)';
 }
 
 
@@ -724,7 +753,7 @@ abstract mixin class _$DataCopyWith<$Res> implements $TodosStateCopyWith<$Res> {
   factory _$DataCopyWith(_Data value, $Res Function(_Data) _then) = __$DataCopyWithImpl;
 @useResult
 $Res call({
- List<TodoEntity> items, Set<String> types, bool newestFirst, bool isRefreshing
+ List<TodoEntity> items, TodoTargetType? targetType, TodoAction? action, bool newestFirst, bool isRefreshing
 });
 
 
@@ -741,11 +770,12 @@ class __$DataCopyWithImpl<$Res>
 
 /// Create a copy of TodosState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? types = null,Object? newestFirst = null,Object? isRefreshing = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? targetType = freezed,Object? action = freezed,Object? newestFirst = null,Object? isRefreshing = null,}) {
   return _then(_Data(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<TodoEntity>,types: null == types ? _self._types : types // ignore: cast_nullable_to_non_nullable
-as Set<String>,newestFirst: null == newestFirst ? _self.newestFirst : newestFirst // ignore: cast_nullable_to_non_nullable
+as List<TodoEntity>,targetType: freezed == targetType ? _self.targetType : targetType // ignore: cast_nullable_to_non_nullable
+as TodoTargetType?,action: freezed == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
+as TodoAction?,newestFirst: null == newestFirst ? _self.newestFirst : newestFirst // ignore: cast_nullable_to_non_nullable
 as bool,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
