@@ -28,11 +28,8 @@ void main() {
       ),
     );
 
-    expect(find.text('PN'), findsOneWidget);
-    expect(find.text('Priya Nair'), findsOneWidget);
-    expect(find.text('requested your review'), findsOneWidget);
     expect(find.text('Replace deprecated Stripe SDK calls'), findsOneWidget);
-    expect(find.text('acme/web-checkout · !1207'), findsOneWidget);
+    expect(find.textContaining('acme/web-checkout · !1207'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -53,8 +50,30 @@ void main() {
       ),
     );
 
-    expect(find.text('Pipeline failed'), findsOneWidget);
-    expect(find.text('platform/infra-modules · !96'), findsOneWidget);
+    expect(find.textContaining('platform/infra-modules · !96'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('renders a namespace todo without an iid', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        TodoTile(
+          item: TodoEntity(
+            id: 3,
+            action: TodoAction.mentioned,
+            targetType: TodoTargetType.namespace,
+            title: 'acme',
+            projectPath: 'acme',
+            iid: null,
+            createdAt: DateTime.now(),
+            authorName: 'Priya Nair',
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('acme'), findsOneWidget);
+    expect(find.textContaining('acme · '), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

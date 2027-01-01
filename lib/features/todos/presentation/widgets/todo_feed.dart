@@ -42,9 +42,9 @@ class TodoFeed extends StatelessWidget {
         ),
         data: (d) => RefreshIndicator(
           onRefresh: () => _reload(context),
-          child: d.items.isEmpty
+          child: state.visibleItems.isEmpty
               ? const DashboardPlaceholder(child: Text('Nothing to do'))
-              : _TodoList(items: d.items),
+              : _TodoList(items: state.visibleItems),
         ),
       ),
     );

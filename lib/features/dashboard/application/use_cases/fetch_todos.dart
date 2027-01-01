@@ -7,5 +7,6 @@ class FetchTodos {
 
   final TodoRepository _repository;
 
-  Future<List<TodoEntity>> call() => _repository.fetch();
+  Future<List<TodoEntity>> call({TodoTargetType? type, TodoAction? action}) =>
+      _repository.fetch(type: type, action: action);
 }
